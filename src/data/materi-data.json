@@ -1,0 +1,780 @@
+{
+  "lkmSubmissionUrl": "https://drive.google.com/drive/folders/1Z3h1ezlh7LfXl0AsCdRmGngaswGyT-YI",
+  "chapters": [
+    {
+      "id": "bab-1",
+      "number": 1,
+      "title": "Definisi Turunan Fungsi",
+      "description": "Memahami fondasi limit dan kontinuitas fungsi, konsep garis sekan dan tangen hingga turunan, serta penulisan notasi turunan.",
+      "accentClass": "from-violet-600/25 via-purple-600/15 to-transparent border-violet-400/35",
+      "badgeClass": "border-violet-400/40 bg-violet-500/20 text-violet-200",
+      "lkm": {
+        "id": "lkm-bab-1",
+        "title": "LKM BAB 1",
+        "subtitle": "Lembar Kerja Murid — Definisi Turunan Fungsi",
+        "instructions": "Buka tautan Canva LKM untuk mengakses lembar kerja Bab 1, lalu arahkan siswa mengumpulkan hasil kerja melalui tautan Pengumpulan LKM.",
+        "canvaUrl": "https://canva.link/ljz3c7etncorqh8",
+        "submissionUrl": "https://drive.google.com/drive/folders/1Z3h1ezlh7LfXl0AsCdRmGngaswGyT-YI"
+      },
+      "subchapters": [
+        {
+          "id": "bab-1-a",
+          "letter": "a",
+          "title": "Limit dan Kontinuitas Fungsi",
+          "status": "published",
+          "summary": "Definisi intuitif limit, tujuh sifat limit fungsi, limit fungsi trigonometri, dan syarat kontinuitas fungsi.",
+          "sections": [
+            {
+              "heading": "a. Definisi Limit Fungsi secara Intuitif",
+              "paragraphs": [
+                "Misalkan $f(x)$ sebuah fungsi $f(x): \\mathbb{R} \\to \\mathbb{R}$. Ketika $x$ mendekati $c$, limit $f(x)$ adalah $L$, ditulis:",
+                "$$\\lim_{x \\to c} f(x) = L$$",
+                "Artinya, untuk $x$ mendekati $c$ dari kiri dan kanan, maka $f(x)$ mendekati $L$.",
+                "Catatan: $\\lim_{x \\to c} f(x) = L$ dibaca limit $f(x)$ untuk $x$ mendekati $c$ sama dengan $L$."
+              ],
+              "bullets": []
+            },
+            {
+              "heading": "b. Sifat-Sifat Limit Fungsi",
+              "paragraphs": [
+                "Misalkan $f(x) = k$ dan $g(x) = x$ adalah fungsi-fungsi yang terdefinisi di $\\mathbb{R}$ dan mempunyai limit di $c$ dengan $k$ konstanta. Misalkan pula $f(x)$ dan $g(x)$ mempunyai limit di $c$, $k$ konstanta, dan $n > 0$:"
+              ],
+              "bullets": [
+                "**Sifat Limit 1**: $\\lim_{x \\to c} f(x) = \\lim_{x \\to c} k = k$ dan $\\lim_{x \\to c} g(x) = \\lim_{x \\to c} x = c$",
+                "**Sifat Limit 2**: $\\lim_{x \\to c} (k f(x)) = k \\lim_{x \\to c} f(x)$",
+                "**Sifat Limit 3**: $\\lim_{x \\to c} (f(x) \\pm g(x)) = \\lim_{x \\to c} f(x) \\pm \\lim_{x \\to c} g(x)$",
+                "**Sifat Limit 4**: $\\lim_{x \\to c} (f(x)g(x)) = \\left(\\lim_{x \\to c} f(x)\\right)\\left(\\lim_{x \\to c} g(x)\\right)$",
+                "**Sifat Limit 5**: $\\lim_{x \\to c} \\left(\\frac{f(x)}{g(x)}\\right) = \\frac{\\lim_{x \\to c} f(x)}{\\lim_{x \\to c} g(x)}$ dengan $\\lim_{x \\to c} g(x) \\neq 0$",
+                "**Sifat Limit 6**: $\\lim_{x \\to c} (f(x))^n = \\left(\\lim_{x \\to c} f(x)\\right)^n$ untuk setiap $n$ bilangan asli",
+                "**Sifat Limit 7**: $\\lim_{x \\to c} \\sqrt[n]{f(x)} = \\sqrt[n]{\\lim_{x \\to c} f(x)}$, untuk setiap $n$ bilangan asli. Jika $n$ genap, maka $L \\ge 0$ untuk $L = \\lim_{x \\to c} f(x)$."
+              ]
+            },
+            {
+              "heading": "c. Limit Fungsi Trigonometri",
+              "paragraphs": [
+                "Berikut sifat-sifat dasar limit fungsi trigonometri saat $x \\to 0$:"
+              ],
+              "bullets": [
+                "$\\lim_{x \\to 0} \\frac{\\sin ax}{bx} = \\frac{a}{b}$",
+                "$\\lim_{x \\to 0} \\frac{bx}{\\sin ax} = \\frac{b}{a}$",
+                "$\\lim_{x \\to 0} \\frac{bx}{\\tan ax} = \\frac{b}{a}$",
+                "$\\lim_{x \\to 0} \\frac{\\tan ax}{bx} = \\frac{a}{b}$",
+                "$\\lim_{x \\to 0} \\frac{\\sin ax}{\\sin bx} = \\frac{a}{b}$",
+                "$\\lim_{x \\to 0} \\frac{\\tan ax}{\\tan bx} = \\frac{a}{b}$",
+                "$\\lim_{x \\to 0} \\frac{\\sin ax}{\\tan bx} = \\frac{a}{b}$",
+                "$\\lim_{x \\to 0} \\frac{\\tan ax}{\\sin bx} = \\frac{a}{b}$"
+              ]
+            },
+            {
+              "heading": "d. Kontinuitas Fungsi",
+              "paragraphs": [
+                "Sebuah fungsi $f(x)$ kontinu di $x = c$ jika memenuhi tiga syarat berikut:",
+                "Suatu fungsi kontinu pada suatu interval $I$ jika fungsi tersebut kontinu pada setiap titik di $I$."
+              ],
+              "bullets": [
+                "$f(c)$ ada (terdefinisi);",
+                "$\\lim_{x \\to c} f(x)$ ada;",
+                "$\\lim_{x \\to c} f(x) = f(c)$."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1 (Sifat Limit): Menghitung $\\lim_{x \\to 2} (5f(x))$",
+              "question": "Diketahui $\\lim_{x \\to 2} f(x) = 4$ dan $\\lim_{x \\to 2} g(x) = 3$. Hitunglah $\\lim_{x \\to 2} (5f(x))$.",
+              "steps": [
+                "$$\\lim_{x \\to 2} (5f(x)) = 5 \\cdot \\lim_{x \\to 2} f(x)$$",
+                "$$= 5 \\cdot 4 = 20$$"
+              ]
+            },
+            {
+              "title": "Contoh 2 (Sifat Limit): Penjumlahan dan Pengurangan",
+              "question": "Dengan nilai $\\lim_{x \\to 2} f(x) = 4$ dan $\\lim_{x \\to 2} g(x) = 3$, hitunglah $\\lim_{x \\to 2} (f(x) + g(x))$ dan $\\lim_{x \\to 2} (f(x) - g(x))$.",
+              "steps": [
+                "Penjumlahan: $$\\lim_{x \\to 2} (f(x) + g(x)) = \\lim_{x \\to 2} f(x) + \\lim_{x \\to 2} g(x) = 4 + 3 = 7$$",
+                "Pengurangan: $$\\lim_{x \\to 2} (f(x) - g(x)) = \\lim_{x \\to 2} f(x) - \\lim_{x \\to 2} g(x) = 4 - 3 = 1$$"
+              ]
+            },
+            {
+              "title": "Contoh 3 (Sifat Limit): Menerapkan Sifat 1, 3, 4, 5, 6, dan 7",
+              "question": "Tentukan nilai $\\lim_{x \\to 4} \\left(\\frac{x\\sqrt{x}}{x^2 + 3}\\right)$ dengan menerapkan sifat-sifat limit.",
+              "steps": [
+                "$$\\lim_{x \\to 4} \\left(\\frac{x\\sqrt{x}}{x^2 + 3}\\right) = \\frac{\\lim_{x \\to 4} (x\\sqrt{x})}{\\lim_{x \\to 4} (x^2 + 3)} = \\frac{\\left(\\lim_{x \\to 4} x\\right)\\left(\\lim_{x \\to 4} \\sqrt{x}\\right)}{\\left(\\lim_{x \\to 4} x^2\\right) + \\left(\\lim_{x \\to 4} 3\\right)} \\quad \\text{(Sifat Limit 5, 4, 3)}$$",
+                "$$= \\frac{\\left(\\lim_{x \\to 4} x\\right)\\left(\\sqrt{\\lim_{x \\to 4} x}\\right)}{\\left(\\lim_{x \\to 4} x\\right)^2 + \\left(\\lim_{x \\to 4} 3\\right)} \\quad \\text{(Sifat Limit 7, 6)}$$",
+                "$$= \\frac{4(\\sqrt{4})}{4^2 + 3} = \\frac{4(2)}{16 + 3} = \\frac{8}{19} \\quad \\text{(Sifat Limit 1)}$$"
+              ]
+            },
+            {
+              "title": "Contoh 4 (Limit Trigonometri)",
+              "question": "Hitunglah nilai dari $\\lim_{x \\to 0} \\frac{\\sin 2x + \\tan 4x}{6x}$.",
+              "steps": [
+                "Pisahkan bentuk pecahan terlebih dahulu:",
+                "$$\\lim_{x \\to 0} \\frac{\\sin 2x + \\tan 4x}{6x} = \\lim_{x \\to 0} \\frac{\\sin 2x}{6x} + \\lim_{x \\to 0} \\frac{\\tan 4x}{6x}$$",
+                "$$= \\frac{2}{6} + \\frac{4}{6} = \\frac{6}{6} = 1$$"
+              ]
+            },
+            {
+              "title": "Contoh 5 (Kontinuitas Fungsi Bertingkat)",
+              "question": "Selidiki apakah fungsi berikut kontinu di $x = 2$: $$f(x) = \\begin{cases} x^2 + 1, & \\text{untuk } x \\neq 2 \\\\ 5, & \\text{untuk } x = 2 \\end{cases}$$",
+              "steps": [
+                "Periksa apakah $f(2)$ ada: berdasarkan aturan fungsi untuk $x = 2$, diperoleh $f(2) = 5$ (ada).",
+                "Periksa apakah $\\lim_{x \\to 2} f(x)$ ada: karena $x$ mendekati $2$ (bukan sama dengan $2$), gunakan $x^2 + 1$, sehingga $\\lim_{x \\to 2} f(x) = \\lim_{x \\to 2} (x^2 + 1) = 2^2 + 1 = 5$ (ada).",
+                "Periksa apakah $\\lim_{x \\to 2} f(x) = f(2)$: karena $\\lim_{x \\to 2} f(x) = 5$ dan $f(2) = 5$, maka $\\lim_{x \\to 2} f(x) = f(2)$. Jadi, $f(x)$ kontinu di $x = 2$."
+              ]
+            },
+            {
+              "title": "Contoh 6 (Ketidakkontinuan pada Fungsi Rasional)",
+              "question": "Selidiki apakah fungsi $g(x) = \\frac{x^2 - 9}{x - 3}$ kontinu di $x = 3$.",
+              "steps": [
+                "Periksa nilai $g(3)$: jika disubstitusikan langsung $x = 3$, penyebut menjadi $3 - 3 = 0$, sehingga $g(3) = \\frac{0}{0}$ (tidak terdefinisi / tidak ada).",
+                "Karena syarat pertama tidak terpenuhi, maka fungsi $g(x)$ tidak kontinu di $x = 3$, meskipun nilai limitnya ada: $$\\lim_{x \\to 3} \\frac{(x - 3)(x + 3)}{x - 3} = \\lim_{x \\to 3} (x + 3) = 6$$"
+              ]
+            },
+            {
+              "title": "Contoh 7 (Kontinuitas pada Interval)",
+              "question": "Diketahui fungsi $h(x) = \\sqrt{x - 1}$. Tentukan interval $I$ agar fungsi $h(x)$ kontinu pada setiap titik di $I$.",
+              "steps": [
+                "Agar $\\sqrt{x - 1}$ terdefinisi sebagai bilangan real, bagian di dalam akar harus memenuhi $x - 1 \\ge 0 \\iff x \\ge 1$.",
+                "Untuk setiap $c > 1$: $h(c) = \\sqrt{c - 1}$ ada, $\\lim_{x \\to c} \\sqrt{x - 1} = \\sqrt{c - 1}$ ada, dan $\\lim_{x \\to c} h(x) = h(c)$.",
+                "Pada titik batas kiri $x = 1$: $h(1) = \\sqrt{1 - 1} = 0$ dan limit kanannya $\\lim_{x \\to 1^+} \\sqrt{x - 1} = 0$.",
+                "Dengan demikian, fungsi $h(x) = \\sqrt{x - 1}$ kontinu pada interval $I = [1, \\infty)$."
+              ]
+            }
+          ],
+          "videos": [
+            {
+              "title": "Konsep Dasar Limit",
+              "youtubeId": "zE8m4xNizDY",
+              "url": "https://youtu.be/zE8m4xNizDY?si=h-NssnfmW4ksvbCK"
+            },
+            {
+              "title": "Limit Fungsi Trigonometri",
+              "youtubeId": "_nrLpuoZAgo",
+              "url": "https://youtu.be/_nrLpuoZAgo?si=1Lwd0h7H_be2a68X"
+            },
+            {
+              "title": "Kontinuitas Fungsi",
+              "youtubeId": "Q52rg6gs5jM",
+              "url": "https://youtu.be/Q52rg6gs5jM?si=DaNKTW6eVb17qvKk"
+            },
+            {
+              "title": "Contoh Soal Kontinuitas Fungsi",
+              "youtubeId": "gO-N34drcI0",
+              "url": "https://youtu.be/gO-N34drcI0?si=ewMmcBFJHagCpxa_"
+            }
+          ]
+        },
+        {
+          "id": "bab-1-b",
+          "letter": "b",
+          "title": "Konsep Turunan Fungsi",
+          "status": "published",
+          "summary": "Garis sekan, garis tangen (singgung), kemiringan tali busur, dan definisi limit turunan.",
+          "sections": [
+            {
+              "heading": "a. Garis Sekan, Garis Tangen, dan Turunan",
+              "paragraphs": [
+                "Misalkan $f: \\mathbb{R} \\to \\mathbb{R}$ adalah fungsi kontinu, titik $P(x_1, f(x_1))$ dan $R((x_1 + \\Delta x), f(x_1 + \\Delta x))$ pada kurva $f$. Garis sekan menghubungkan titik $P$ dan $R$ dengan kemiringan:",
+                "$$m = \\frac{f(x_1 + \\Delta x) - f(x_1)}{\\Delta x}$$",
+                "Ketika pertambahan $\\Delta x$ (atau $h$) semakin kecil mendekati $0$, garis sekan mendekati garis tangen (garis singgung) di titik $P$. Turunan fungsi $f(x)$ di $x$ yang dinotasikan $f'(x)$ adalah:",
+                "$$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}$$",
+                "jika limitnya ada."
+              ],
+              "bullets": []
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1: Kemiringan Garis Sekan",
+              "question": "Diketahui fungsi kontinu $f(x) = x^2 + 2x$. Tentukan kemiringan garis sekan yang menghubungkan titik $P$ dengan absis $x_1 = 1$ dan titik $R$ dengan pertambahan $\\Delta x = 2$.",
+              "steps": [
+                "Gunakan rumus kemiringan garis sekan: $$m = \\frac{f(x_1 + \\Delta x) - f(x_1)}{\\Delta x}$$",
+                "Dengan $x_1 = 1$ dan $\\Delta x = 2$: hitung $f(x_1) = f(1) = 1^2 + 2(1) = 3$.",
+                "Hitung $f(x_1 + \\Delta x) = f(1 + 2) = f(3) = 3^2 + 2(3) = 9 + 6 = 15$.",
+                "Substitusikan ke rumus: $$m = \\frac{15 - 3}{2} = \\frac{12}{2} = 6$$",
+                "Jadi, kemiringan garis sekan yang menghubungkan titik $P$ dan $R$ adalah $6$."
+              ]
+            }
+          ],
+          "videos": [
+            {
+              "title": "Garis Sekan, Garis Tangen, dan Konsep Turunan",
+              "youtubeId": "P0Fzd_J3DfU",
+              "url": "https://youtu.be/P0Fzd_J3DfU?si=nT1qniOo9lLWvnwU"
+            }
+          ]
+        },
+        {
+          "id": "bab-1-c",
+          "letter": "c",
+          "title": "Penulisan Turunan Fungsi",
+          "status": "published",
+          "summary": "Mengenal simbol Notasi Newton dan Notasi Leibniz untuk turunan pertama fungsi.",
+          "sections": [
+            {
+              "heading": "Simbol Penulisan Turunan",
+              "paragraphs": [
+                "Penulisan simbol turunan berbeda-beda. Beberapa simbol penulisan turunan yang sering digunakan adalah sebagai berikut:"
+              ],
+              "bullets": [
+                "**a. Notasi Newton**, berbentuk $f'(x)$ atau $y'$, dikatakan turunan pertama fungsi $f(x)$.",
+                "**b. Notasi Leibniz**, berbentuk $\\frac{df(x)}{dx}$ atau $\\frac{dy}{dx}$, dikatakan turunan pertama fungsi $f(x)$."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1: Penulisan Notasi Newton dan Nilainya",
+              "question": "Diketahui fungsi $f(x) = 4x^3 - 2x + 7$. Tuliskan notasi turunan pertamanya menggunakan simbol Newton, lalu tentukan nilai turunannya di $x = 1$.",
+              "steps": [
+                "**Penulisan simbol turunan (Notasi Newton)**: turunan pertama fungsi ditulis sebagai $f'(x)$:",
+                "$$f'(x) = 12x^2 - 2$$",
+                "**Menghitung nilai di $x = 1$**:",
+                "$$f'(1) = 12(1)^2 - 2 = 12 - 2 = 10$$"
+              ]
+            }
+          ],
+          "videos": []
+        }
+      ]
+    },
+    {
+      "id": "bab-2",
+      "number": 2,
+      "title": "Sifat-Sifat Turunan Fungsi",
+      "description": "Menemukan aturan pangkat, konstanta, sifat operasi turunan, aturan rantai, serta penerapannya pada aljabar, trigonometri, dan eksponensial.",
+      "accentClass": "from-indigo-600/25 via-blue-600/15 to-transparent border-indigo-400/35",
+      "badgeClass": "border-indigo-400/40 bg-indigo-500/20 text-indigo-200",
+      "lkm": {
+        "id": "lkm-bab-2",
+        "title": "LKM BAB 2",
+        "subtitle": "Lembar Kerja Murid — Sifat-Sifat Turunan Fungsi",
+        "instructions": "Buka tautan Canva LKM untuk mengakses lembar kerja Bab 2, lalu arahkan siswa mengumpulkan hasil kerja melalui tautan Pengumpulan LKM.",
+        "canvaUrl": "https://canva.link/dtqq1vomcdg37cn",
+        "submissionUrl": "https://drive.google.com/drive/folders/1Z3h1ezlh7LfXl0AsCdRmGngaswGyT-YI"
+      },
+      "subchapters": [
+        {
+          "id": "bab-2-a",
+          "letter": "a",
+          "title": "Menemukan Sifat Turunan Fungsi",
+          "status": "published",
+          "summary": "Aturan pangkat, turunan konstan, empat sifat turunan fungsi, dan aturan rantai komposisi.",
+          "sections": [
+            {
+              "heading": "A. Aturan Pangkat dan Sifat Turunan Fungsi",
+              "paragraphs": [
+                "**Aturan Pangkat**: Misalkan $f(x) = ax^n$ adalah fungsi yang kontinu di $\\mathbb{R}$, $a, n \\in \\mathbb{R}$, dan $n \\neq 0$, maka: $$f'(x) = n a x^{n-1}$$",
+                "**Turunan Fungsi Konstan**: Misalkan $f(x) = c$ adalah fungsi yang kontinu di $\\mathbb{R}$, maka: $$f'(x) = 0$$",
+                "**Sifat Turunan Fungsi**: Misalkan fungsi $f(x)$ kontinu di $\\mathbb{R}$, maka berlaku:"
+              ],
+              "bullets": [
+                "**Sifat Turunan 1**: fungsi $f(x) = k u(x)$, maka $f'(x) = k u'(x)$",
+                "**Sifat Turunan 2**: fungsi $f(x) = u(x) \\pm v(x)$, maka $f'(x) = u'(x) \\pm v'(x)$",
+                "**Sifat Turunan 3**: fungsi $f(x) = u(x)v(x)$, maka $f'(x) = u'(x)v(x) + u(x)v'(x)$",
+                "**Sifat Turunan 4**: fungsi $f(x) = \\frac{u(x)}{v(x)}$ dengan $v(x) \\neq 0$, maka $f'(x) = \\frac{u'(x)v(x) - u(x)v'(x)}{(v(x))^2}$"
+              ]
+            },
+            {
+              "heading": "B. Aturan Rantai",
+              "paragraphs": [
+                "Turunan komposisi fungsi $f(x)$ dan $g(x)$ adalah:",
+                "$$(f \\circ g)'(x) = f'(g(x))g'(x) \\quad \\text{atau} \\quad \\frac{dy}{dx} = \\frac{dy}{dg(x)} \\cdot \\frac{dg(x)}{dx}$$",
+                "Lebih lanjut, jika $f(x) = nx^k$ dengan $n, k \\in \\mathbb{R}$ dan $(f \\circ g)(x) = f(g(x)) = n(g(x))^k$, maka:",
+                "$$(f \\circ g)'(x) = nk(g(x))^{k-1} g'(x)$$"
+              ],
+              "bullets": []
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1 (Aturan Pangkat & Sifat Turunan)",
+              "question": "Tentukan turunan pertama dari: (1) $y = 2$, (2) $y = x^3 + 3x^2 - 5x$, dan (3) $y = x\\sqrt{x}$.",
+              "steps": [
+                "1. $y = 2 \\implies y' = 0$",
+                "2. $y = x^3 + 3x^2 - 5x \\implies y' = 3x^{3-1} + 2(3)x^{2-1} - 5x^{1-1} = 3x^2 + 6x - 5$",
+                "3. $y = x\\sqrt{x} = x^1 \\cdot x^{\\frac{1}{2}} = x^{1 + \\frac{1}{2}} = x^{\\frac{3}{2}} \\implies y' = \\left(\\frac{3}{2}\\right)x^{\\frac{3}{2} - 1} = \\frac{3}{2}x^{\\frac{1}{2}} = \\frac{3}{2}\\sqrt{x}$"
+              ]
+            },
+            {
+              "title": "Contoh 2 (Aturan Rantai — Pangkat Polinom)",
+              "question": "Tentukan turunan pertama dari $y = (x^2 - 4x - 2)^8$.",
+              "steps": [
+                "Misalkan $y = (g(x))^8$ dengan $g(x) = x^2 - 4x - 2$ dan $g'(x) = 2x - 4$.",
+                "$$y' = 8(g(x))^{8-1} g'(x) = 8(x^2 - 4x - 2)^7 (2x - 4)$$",
+                "$$y' = (16x - 32)(x^2 - 4x - 2)^7$$"
+              ]
+            },
+            {
+              "title": "Contoh 3 (Aturan Rantai — Bentuk Akar)",
+              "question": "Tentukan turunan pertama dari $y = \\sqrt[4]{(3x^2 - 1)^3}$.",
+              "steps": [
+                "Misalkan $g(x) = 3x^2 - 1$, sehingga $y = \\sqrt[4]{(g(x))^3} = (g(x))^{\\frac{3}{4}}$ dan $g'(x) = 6x$.",
+                "$$y' = \\frac{3}{4}(g(x))^{\\frac{3}{4} - 1} g'(x) = \\frac{3}{4}(g(x))^{-\\frac{1}{4}} g'(x)$$",
+                "$$y' = \\frac{3}{4}(3x^2 - 1)^{-\\frac{1}{4}}(6x) = \\frac{18}{4}x(3x^2 - 1)^{-\\frac{1}{4}}$$",
+                "$$y' = \\frac{18x}{4(3x^2 - 1)^{\\frac{1}{4}}} = \\frac{9x}{2\\sqrt[4]{3x^2 - 1}}$$"
+              ]
+            }
+          ],
+          "videos": [
+            {
+              "title": "Menemukan Sifat Turunan Fungsi",
+              "youtubeId": "PUVtD4T2hlA",
+              "url": "https://youtu.be/PUVtD4T2hlA?si=iX1con5XkHOUcx89"
+            }
+          ]
+        },
+        {
+          "id": "bab-2-b",
+          "letter": "b",
+          "title": "Turunan Fungsi Aljabar",
+          "status": "published",
+          "summary": "Aturan dasar turunan fungsi aljabar (konstan, sifat turunan, dan aturan rantai) beserta latihan penyelesaian bentuk pecahan, perkalian, dan akar.",
+          "sections": [
+            {
+              "heading": "Pengantar Turunan Fungsi Aljabar",
+              "paragraphs": [
+                "Dalam menentukan turunan fungsi aljabar, terdapat beberapa aturan yang dapat digunakan berdasarkan bentuk fungsi yang diberikan. Aturan-aturan ini menjadi dasar untuk memperoleh turunan dari suatu fungsi tanpa harus menggunakan definisi limit setiap kali melakukan perhitungan."
+              ],
+              "bullets": []
+            },
+            {
+              "heading": "Ayo Ingat Kembali! — Sifat-Sifat Turunan Fungsi",
+              "paragraphs": [
+                "**1. Turunan Fungsi Konstan (TFK)**: Misalkan $f(x) = c$ adalah fungsi yang kontinu di $\\mathbb{R}$, maka: $$f'(x) = 0$$",
+                "**2. Turunan Fungsi**: Misalkan $f(x)$ adalah fungsi yang kontinu di $\\mathbb{R}$, maka berlaku:",
+                "**3. Aturan Rantai**: Turunan komposisi fungsi $f(x)$ dan $g(x)$ adalah $$(f \\circ g)'(x) = f'(g(x))g'(x)$$ Lebih lanjut, jika $f(x) = nx^k$ dengan $n, k \\in \\mathbb{R}$ dan $(f \\circ g)(x) = f(g(x)) = n(g(x))^k$, maka: $$(f \\circ g)'(x) = nk(g(x))^{k-1}g'(x)$$"
+              ],
+              "bullets": [
+                "**a) Sifat Turunan 1**: fungsi $f(x) = k\\,u(x)$, maka $f'(x) = k\\,u'(x)$",
+                "**b) Sifat Turunan 2**: fungsi $f(x) = u(x) \\pm v(x)$, maka $f'(x) = u'(x) \\pm v'(x)$",
+                "**c) Sifat Turunan 3**: fungsi $f(x) = u(x)v(x)$, maka $f'(x) = u'(x)v(x) + u(x)v'(x)$",
+                "**d) Sifat Turunan 4**: fungsi $f(x) = \\frac{u(x)}{v(x)}$ dengan $v(x) \\neq 0$, maka $f'(x) = \\frac{u'(x)v(x) - u(x)v'(x)}{(v(x))^2}$"
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1: Turunan Fungsi Aljabar Bentuk Pecahan",
+              "question": "Tentukan turunan pertama dari $f(x) = 2\\left(\\frac{x^2 + 2}{x}\\right)$.",
+              "steps": [
+                "Misalkan $u(x) = x^2 + 2$ dan $v(x) = x$, maka $u'(x) = 2x$ dan $v'(x) = 1$.",
+                "Terapkan **Sifat Turunan 4**: $$f'(x) = 2\\left[\\frac{u'(x)v(x) - u(x)v'(x)}{(v(x))^2}\\right]$$",
+                "Substitusikan semua nilai: $$= 2\\left[\\frac{(2x)(x) - (x^2 + 2)(1)}{x^2}\\right] = 2\\left[\\frac{2x^2 - x^2 - 2}{x^2}\\right]$$",
+                "Sederhanakan dengan sifat aljabar: $$= 2\\left[\\frac{x^2 - 2}{x^2}\\right] = \\frac{2x^2 - 4}{x^2}$$"
+              ]
+            },
+            {
+              "title": "Contoh 2: Turunan Fungsi Aljabar Bentuk Perkalian & Akar",
+              "question": "Tentukan turunan pertama dari $f(x) = \\frac{\\sqrt{x} + x^2}{2x}$.",
+              "steps": [
+                "Fungsi $f(x)$ dapat diubah menjadi bentuk perkalian: $$f(x) = \\frac{\\sqrt{x} + x^2}{2x} = \\left(\\frac{1}{2x}\\right)\\left(x^{\\frac{1}{2}} + x^2\\right)$$",
+                "Misalkan $u(x) = x^{\\frac{1}{2}} + x^2$ dan $v(x) = \\frac{1}{2x}$, maka $u'(x) = \\frac{1}{2\\sqrt{x}} + 2x$ dan $v'(x) = -\\frac{1}{2x^2}$.",
+                "Terapkan **Sifat Turunan 3**: $$f'(x) = u'(x)v(x) + u(x)v'(x)$$",
+                "Input semua nilai: $$= \\left(\\frac{1}{2\\sqrt{x}} + 2x\\right)\\left(\\frac{1}{2x}\\right) + \\left(x^{\\frac{1}{2}} + x^2\\right)\\left(-\\frac{1}{2x^2}\\right)$$",
+                "Sederhanakan dengan sifat aljabar: $$= \\left(\\frac{1}{4x\\sqrt{x}} + 1 - \\frac{1}{2x\\sqrt{x}} - \\frac{1}{2}\\right) = \\frac{1}{2} - \\frac{1}{4x\\sqrt{x}} = \\frac{1}{2} - \\frac{1}{4}x^{-\\frac{3}{2}}$$",
+                "**Refleksi**: Adapun alternatif penyelesaian lain untuk $f(x) = \\frac{\\sqrt{x} + x^2}{2x}$ adalah dengan mengubahnya dalam bentuk pembagian—selesaikan menggunakan alternatif tersebut untuk membandingkan hasilnya!"
+              ]
+            },
+            {
+              "title": "Contoh 3: Eksplorasi Turunan Bentuk Akar Pecahan (Aturan Rantai)",
+              "question": "Tentukan turunan pertama dari $f(x) = \\sqrt{\\frac{x^2 + x}{x^2 - x}}$.",
+              "steps": [
+                "Ubah fungsi menjadi bentuk yang lebih sederhana: $$f(x) = \\sqrt{\\frac{x^2 + x}{x^2 - x}} = \\sqrt{\\frac{x(x + 1)}{x(x - 1)}} = \\sqrt{\\frac{x + 1}{x - 1}} = \\left(\\frac{x + 1}{x - 1}\\right)^{\\frac{1}{2}}$$",
+                "Misalkan $g(x) = \\frac{x + 1}{x - 1}$ dengan $u(x) = x + 1$ dan $v(x) = x - 1$, maka $f(x) = (g(x))^{\\frac{1}{2}}$, $u'(x) = 1$, dan $v'(x) = 1$.",
+                "Hitung $g'(x)$ menggunakan **Sifat Turunan 4**: $$g'(x) = \\frac{u'(x)v(x) - u(x)v'(x)}{(v(x))^2} = \\frac{(1)(x - 1) - (x + 1)(1)}{(x - 1)^2} = -\\frac{2}{(x - 1)^2}$$",
+                "Terapkan **Aturan Rantai**: $$f'(x) = \\frac{1}{2}(g(x))^{\\frac{1}{2} - 1} g'(x) = \\frac{1}{2}\\left(\\frac{x + 1}{x - 1}\\right)^{-\\frac{1}{2}}\\left(-\\frac{2}{(x - 1)^2}\\right) = -\\frac{1}{(x + 1)^{\\frac{1}{2}}(x - 1)^{\\frac{3}{2}}}$$",
+                "*(Catatan Guru: Pada dokumen asli bagian langkah $u'(x)$, $g'(x)$, dan $f'(x)$ disajikan sebagai latihan isian terbimbing `…` untuk siswa.)*"
+              ]
+            }
+          ],
+          "videos": [
+            {
+              "title": "Playlist Turunan Fungsi Aljabar",
+              "playlistId": "PLovW1TU0Q47wikn5qmOfkF9WiJRQxRLn",
+              "url": "https://youtube.com/playlist?list=PLovW1TU0Q47wikn5qmOfkF9WiJRQxRLn&si=UPd5ft7qAyZW7GGH"
+            }
+          ]
+        },
+        {
+          "id": "bab-2-c",
+          "letter": "c",
+          "title": "Turunan Fungsi Trigonometri",
+          "status": "published",
+          "summary": "Identitas trigonometri, sifat-sifat dasar turunan fungsi trigonometri (STT 1–5), dan contoh penyelesaiannya.",
+          "sections": [
+            {
+              "heading": "Pengantar Turunan Fungsi Trigonometri",
+              "paragraphs": [
+                "Cara yang digunakan dalam menentukan turunan fungsi trigonometri tidak jauh berbeda ketika menentukan turunan fungsi aljabar, yaitu dengan menggunakan sifat-sifat turunan fungsi. Sebelumnya, kamu perlu mengetahui **Identitas Trigonometri** dan **Turunan Fungsi Trigonometri Dasar**."
+              ],
+              "bullets": []
+            },
+            {
+              "heading": "Identitas Trigonometri",
+              "paragraphs": [
+                "Berikut lima kelompok identitas trigonometri yang sering dipakai dalam menyederhanakan bentuk turunan:"
+              ],
+              "bullets": [
+                "**1. Identitas Kebalikan**: $\\sin u = \\frac{1}{\\csc u}$, $\\cos u = \\frac{1}{\\sec u}$, $\\tan u = \\frac{1}{\\cot u}$, $\\csc u = \\frac{1}{\\sin u}$, $\\sec u = \\frac{1}{\\cos u}$, $\\cot u = \\frac{1}{\\tan u}$.",
+                "**2. Identitas Pythagoras**: $\\sin^2 u + \\cos^2 u = 1$, $1 + \\tan^2 u = \\sec^2 u$, $1 + \\cot^2 u = \\csc^2 u$.",
+                "**3. Identitas Perbandingan**: $\\tan u = \\frac{\\sin u}{\\cos u}$ dan $\\cot u = \\frac{\\cos u}{\\sin u}$.",
+                "**4. Rumus Sudut Rangkap**: $\\cos(2\\alpha) = \\cos^2\\alpha - \\sin^2\\alpha = 2\\cos^2\\alpha - 1 = 1 - 2\\sin^2\\alpha$, dan $\\tan(2\\alpha) = \\frac{2\\tan\\alpha}{1 - \\tan^2\\alpha}$.",
+                "**5. Rumus Jumlah dan Selisih Trigonometri**: $\\sin x + \\sin y = 2\\sin\\left(\\frac{x+y}{2}\\right)\\cos\\left(\\frac{x-y}{2}\\right)$, $\\sin x - \\sin y = 2\\cos\\left(\\frac{x+y}{2}\\right)\\sin\\left(\\frac{x-y}{2}\\right)$, $\\cos x + \\cos y = 2\\cos\\left(\\frac{x+y}{2}\\right)\\cos\\left(\\frac{x-y}{2}\\right)$, dan $\\cos x - \\cos y = -2\\sin\\left(\\frac{x+y}{2}\\right)\\sin\\left(\\frac{x-y}{2}\\right)$."
+              ]
+            },
+            {
+              "heading": "Sifat-Sifat Turunan Fungsi Trigonometri",
+              "paragraphs": [
+                "Untuk menyelesaikan permasalahan turunan fungsi trigonometri, selain menggunakan identitas trigonometri dapat juga menggunakan **Sifat-sifat Turunan Fungsi Trigonometri**. Misalkan fungsi $f$ kontinu sehingga berlaku:"
+              ],
+              "bullets": [
+                "**a. STT 1**: Misalkan $f(x) = \\sin x$ dan $g(x) = \\cos x$ adalah fungsi-fungsi yang kontinu di $\\mathbb{R}$, maka $f'(x) = \\cos x$ dan $g'(x) = -\\sin x$.",
+                "**b. STT 2**: $f(x) = \\tan x$, maka $f'(x) = \\sec^2 x$.",
+                "**c. STT 3**: $f(x) = \\cot x$, maka $f'(x) = -\\csc^2 x$.",
+                "**d. STT 4**: $f(x) = \\sec x$, maka $f'(x) = \\sec x \\tan x$.",
+                "**e. STT 5**: $f(x) = \\csc x$, maka $f'(x) = -\\csc x \\cot x$."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1: Turunan $y = 2\\sin x + 5x$",
+              "question": "Tentukan turunan pertama dari $y = 2\\sin x + 5x$.",
+              "steps": [
+                "Gunakan **Sifat Turunan 2** dan **STT 1**: $$y' = 2(\\cos x) + 5x^{1-1}$$",
+                "Dengan sifat aljabar dan sifat eksponen ($x^0 = 1$): $$y' = 2\\cos x + 5x^0 = 2\\cos x + 5$$",
+                "Jadi, turunan pertama dari $y = 2\\sin x + 5x$ adalah $y' = 2\\cos x + 5$."
+              ]
+            },
+            {
+              "title": "Contoh 2: Turunan $y = 2\\sin x \\tan x$",
+              "question": "Tentukan turunan pertama dari $y = 2\\sin x \\tan x$.",
+              "steps": [
+                "Misalkan $u(x) = \\sin x$ dan $v(x) = \\tan x$, maka $u'(x) = \\cos x$ dan $v'(x) = \\sec^2 x$.",
+                "Gunakan **Sifat Turunan 3**, **STT 1**, dan **STT 2**: $$y' = 2\\big(u'(x)v(x) + u(x)v'(x)\\big) = 2(\\cos x \\tan x + \\sin x \\sec^2 x)$$",
+                "Terapkan identitas trigonometri ($\\tan x = \\frac{\\sin x}{\\cos x}$ dan $\\sec^2 x = \\frac{1}{\\cos^2 x}$): $$= 2\\left(\\cos x\\left(\\frac{\\sin x}{\\cos x}\\right) + \\sin x\\left(\\frac{1}{\\cos^2 x}\\right)\\right)$$",
+                "Sederhanakan dengan identitas trigonometri dan sifat aljabar: $$= 2\\left(\\sin x + \\frac{\\tan x}{\\cos x}\\right) = 2\\sin x + \\frac{2\\tan x}{\\cos x}$$"
+              ]
+            }
+          ],
+          "videos": [
+            {
+              "title": "Playlist Turunan Fungsi Trigonometri",
+              "playlistId": "PL5VDWeivbkxpXJCkVUFhJP09wloOt85O",
+              "url": "https://youtube.com/playlist?list=PL5VDWeivbkxpXJCkVUFhJP09wloOt85O&si=WtGI899ofJXyB4-D"
+            }
+          ]
+        },
+        {
+          "id": "bab-2-d",
+          "letter": "d",
+          "title": "Turunan Fungsi Eksponensial",
+          "status": "published",
+          "summary": "Sifat-sifat turunan fungsi eksponensial natural eˣ, e^{f(x)}, dan eksponensial basis aˣ.",
+          "sections": [
+            {
+              "heading": "Pengantar Turunan Fungsi Eksponensial",
+              "paragraphs": [
+                "Fungsi eksponensial banyak ditemukan dalam kehidupan sehari-hari, misalnya pada pertumbuhan jumlah bakteri, perkembangan populasi, dan pertumbuhan investasi. Fenomena tersebut melibatkan perubahan nilai yang berlangsung secara eksponensial.",
+                "Untuk memahami bagaimana laju perubahan fungsi eksponensial terjadi, kita dapat menggunakan konsep turunan."
+              ],
+              "bullets": []
+            },
+            {
+              "heading": "Ayo Memahami! — Sifat-Sifat Turunan Fungsi Eksponensial",
+              "paragraphs": [
+                "Berikut tiga sifat utama turunan fungsi eksponensial:"
+              ],
+              "bullets": [
+                "**1. Sifat Turunan $e^x$**: Turunan dari $f(x) = e^x$ adalah $e^x$. Ditulis $f'(x) = f(x) = e^x$.",
+                "**2. Sifat Turunan $e^{f(x)}$**: Turunan dari $h(x) = e^{f(x)}$ adalah $h'(x) = e^{f(x)} f'(x)$.",
+                "**3. Sifat Turunan $a^x$**: Turunan dari $f(x) = a^x$ adalah $f'(x) = (\\ln a) a^x$, dengan $a > 0$ dan $a \\neq 1$."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1: Turunan $y = 2e^{3x}$",
+              "question": "Tentukan turunan pertama dari $y = 2e^{3x}$.",
+              "steps": [
+                "Dengan menggunakan **Sifat Turunan $e^{f(x)}$** pada $y = 2e^{3x}$, diperoleh: $$y' = 2e^{3x}(3) = 6e^{3x}$$"
+              ]
+            },
+            {
+              "title": "Contoh 2: Turunan $y = e^x - 5x^3$",
+              "question": "Tentukan turunan pertama dari $y = e^x - 5x^3$.",
+              "steps": [
+                "Dengan menggunakan **Sifat Turunan $e^x$** dan **Sifat Turunan 2** pada $y = e^x - 5x^3$, diperoleh: $$y' = e^x - 15x^2$$"
+              ]
+            },
+            {
+              "title": "Contoh 3: Turunan $y = 3^{2x}$",
+              "question": "Tentukan turunan pertama dari $y = 3^{2x}$.",
+              "steps": [
+                "Misalkan $g(x) = 2x$, maka $y = 3^{g(x)}$.",
+                "Dengan menggunakan **Aturan Rantai** dan **Sifat Turunan $a^x$**, diperoleh: $$y' = (\\ln 3)\\,3^{2x}(2) = 2(\\ln 3)3^{2x}$$"
+              ]
+            }
+          ],
+          "videos": [
+            {
+              "title": "Turunan Fungsi Eksponensial",
+              "youtubeId": "zbup6kidWPo",
+              "url": "https://youtu.be/zbup6kidWPo?si=Hc5u43ihuCTqimqt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bab-3",
+      "number": 3,
+      "title": "Aplikasi Turunan Fungsi",
+      "description": "Menentukan persamaan garis singgung kurva, interval fungsi naik/turun/diam, serta titik ekstrem dan nilai balik.",
+      "accentClass": "from-fuchsia-600/25 via-pink-600/15 to-transparent border-fuchsia-400/35",
+      "badgeClass": "border-fuchsia-400/40 bg-fuchsia-500/20 text-fuchsia-200",
+      "lkm": {
+        "id": "lkm-bab-3",
+        "title": "LKM BAB 3",
+        "subtitle": "Lembar Kerja Murid — Aplikasi Turunan Fungsi",
+        "instructions": "Buka tautan Canva LKM untuk mengakses lembar kerja Bab 3, lalu arahkan siswa mengumpulkan hasil kerja melalui tautan Pengumpulan LKM.",
+        "canvaUrl": "https://canva.link/9arrnw1pnfhwm6a",
+        "submissionUrl": "https://drive.google.com/drive/folders/1Z3h1ezlh7LfXl0AsCdRmGngaswGyT-YI"
+      },
+      "subchapters": [
+        {
+          "id": "bab-3-a",
+          "letter": "a",
+          "title": "Persamaan Garis Singgung pada Kurva",
+          "status": "published",
+          "summary": "Gradien garis singgung di titik singgung kurva dan penyusunan persamaan garis singgung.",
+          "sections": [
+            {
+              "heading": "Definisi & Rumus Umum Garis Singgung",
+              "paragraphs": [
+                "Garis singgung pada kurva merupakan garis lurus yang menyentuh kurva pada satu titik dan memiliki arah yang sama dengan kurva di titik tersebut.",
+                "Garis tangen menyentuh kurva $f(x)$ tepat di satu titik $P(x_1, f(x_1))$ dan merupakan garis singgung kurva $f(x)$ pada titik $P$. Kemiringan (gradien) garis tangen adalah:",
+                "$$m = \\lim_{h \\to 0} \\frac{f(x_1 + h) - f(x_1)}{h} = f'(x_1)$$",
+                "Persamaan garis lurus yang melalui sebuah titik dengan kemiringan $m$ diketahui adalah $(y - f(x_1)) = m(x - x_1)$."
+              ],
+              "bullets": [
+                "**RUMUS UMUM**: Misalkan $P(a, b)$ adalah titik singgung kurva $y = f(x)$, maka kemiringan garis singgung kurva $y$ di titik $P$ adalah $m = f'(a)$.",
+                "Persamaan garis singgung kurva $y$ di titik $P(a, b)$ adalah $(y - b) = m(x - a)$."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1: Garis Singgung di Titik yang Diketahui",
+              "question": "Tentukan persamaan garis singgung pada kurva $y = 2 - 4x^2$ di titik $(1, -2)$.",
+              "steps": [
+                "**Langkah 1 (Menentukan turunan fungsi $y$)**: $y = f(x) = 2 - 4x^2 \\implies f'(x) = -8x$.",
+                "**Langkah 2 (Menentukan kemiringan garis singgung)**: pada titik $(1, -2)$, $m = f'(1) = -8(1) = -8$.",
+                "**Langkah 3 (Menentukan persamaan garis singgung)**: $$(y - y_1) = m(x - x_1) \\implies y + 2 = -8(x - 1) \\implies y + 2 = -8x + 8 \\implies y = -8x + 6$$",
+                "Jadi, persamaan garis singgungnya adalah $y = -8x + 6$."
+              ]
+            },
+            {
+              "title": "Contoh 2: Garis Singgung pada Titik Berabsis $x = 1$",
+              "question": "Tentukan persamaan garis singgung kurva $y = x^2 - x + 2$ di titik $A$ dengan absis $1$.",
+              "steps": [
+                "**Langkah 1 (Menentukan koordinat titik $A$)**: substitusi $x = 1$ ke $y = f(x)$ menghasilkan $y_1 = f(1) = 1^2 - 1 + 2 = 2$, sehingga titik singgungnya $A(1, 2)$.",
+                "**Langkah 2 (Menentukan turunan fungsi $y$)**: $y' = f'(x) = 2x - 1$.",
+                "**Langkah 3 (Menentukan kemiringan garis singgung)**: $m = f'(1) = 2(1) - 1 = 1$.",
+                "**Langkah 4 (Menentukan persamaan garis singgung)**: $$(y - y_A) = m(x - x_A) \\implies y - 2 = 1(x - 1) \\implies y = x + 1$$"
+              ]
+            }
+          ],
+          "videos": [
+            {
+              "title": "Persamaan Garis Singgung pada Kurva",
+              "youtubeId": "QSbnajaef9Q",
+              "url": "https://youtu.be/QSbnajaef9Q?si=dqhTkZndt4V1yryl"
+            }
+          ]
+        },
+        {
+          "id": "bab-3-b",
+          "letter": "b",
+          "title": "Fungsi Naik, Fungsi Turun, dan Fungsi Diam",
+          "status": "published",
+          "summary": "Syarat tanda turunan pertama $f'(x)$ untuk menentukan interval naik, turun, dan titik diam.",
+          "sections": [
+            {
+              "heading": "Konsep Fungsi Naik, Turun, dan Diam",
+              "paragraphs": [
+                "Misalkan fungsi $f(x)$ terdefinisi dalam interval $I$. Fungsi $f(x)$ dikatakan naik jika untuk setiap $x_1 < x_2$ berlaku $f(x_1) < f(x_2)$, dan dikatakan turun jika untuk $x_1 < x_2$ berlaku $f(x_1) > f(x_2)$.",
+                "Jika suatu kurva memiliki nilai minimum atau titik balik di $x = d$:"
+              ],
+              "bullets": [
+                "Pada interval di mana $f(x)$ naik ($\\Delta x > 0$ dan $\\Delta f(x) > 0$), kemiringan garis singgung bernilai positif sehingga $f'(x) > 0$.",
+                "Pada interval di mana $f(x)$ turun ($\\Delta x > 0$ dan $\\Delta f(x) < 0$), kemiringan garis singgung bernilai negatif sehingga $f'(x) < 0$.",
+                "Pada $x = d$ di mana $f(x)$ tidak naik dan tidak turun (**fungsi diam**), $f'(x) = 0$ atau $f'(x)$ tidak terdefinisi."
+              ]
+            },
+            {
+              "heading": "Sifat-Sifat Kemonotonan pada Interval $I$",
+              "paragraphs": [
+                "Misalkan fungsi $y = f(x)$ pada interval $I$:"
+              ],
+              "bullets": [
+                "Jika $f'(x) > 0$ untuk setiap $x \\in I$, maka fungsi $f(x)$ **naik** pada $I$.",
+                "Jika $f'(x) < 0$ untuk setiap $x \\in I$, maka fungsi $f(x)$ **turun** pada $I$.",
+                "Jika $f'(x) = 0$ atau $f'(x)$ tidak terdefinisi untuk setiap $x \\in I$, maka fungsi $f(x)$ **diam** pada $I$."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1: Menentukan Interval Fungsi Naik dan Turun",
+              "question": "Diketahui sebuah kurva $y = f(x) = 2x^3 - 9x^2 + 12x + 10$. Tentukan interval $x$ agar $f(x)$ merupakan fungsi turun dan interval $x$ agar $f(x)$ fungsi naik.",
+              "steps": [
+                "**Langkah 1 (Menentukan turunan pertama)**: $f'(x) = 6x^2 - 18x + 12$.",
+                "**Langkah 2 (Menentukan batas interval dengan $f'(x) = 0$)**: $6x^2 - 18x + 12 = 0 \\implies (6x - 12)(x - 1) = 0$, sehingga diperoleh $x = 2$ atau $x = 1$.",
+                "**Langkah 3 (Menguji tanda $f'(x)$)**: uji $x = 0$ menghasilkan $f'(0) = 6(0)^2 - 18(0) + 12 = 12 > 0$ (positif). Uji $x = \\frac{3}{2}$ menghasilkan $f'(\\frac{3}{2}) < 0$ (negatif), dan $x = 3$ menghasilkan $f'(3) > 0$ (positif).",
+                "**Kesimpulan**: interval $x$ agar $f(x)$ fungsi turun adalah $1 < x < 2$, sedangkan interval agar $f(x)$ fungsi naik adalah $x < 1$ atau $x > 2$."
+              ]
+            }
+          ],
+          "videos": [
+            {
+              "title": "Fungsi Naik, Fungsi Turun, dan Fungsi Diam",
+              "youtubeId": "Ue2AYkBxypI",
+              "url": "https://youtu.be/Ue2AYkBxypI?si=t99oxln3NanvAaKS"
+            }
+          ]
+        },
+        {
+          "id": "bab-3-c",
+          "letter": "c",
+          "title": "Titik Ekstrem, Nilai Balik Minimum, dan Nilai Balik Maksimum",
+          "status": "published",
+          "summary": "Titik stasioner, Uji Turunan Pertama, dan Uji Turunan Kedua untuk menentukan nilai balik maksimum/minimum.",
+          "sections": [
+            {
+              "heading": "a. Titik Ekstrem",
+              "paragraphs": [
+                "Saat $x = d$ fungsi $f(x)$ berada dalam kondisi diam (stasioner) dengan titik $(d, f(d))$ disebut titik ekstrem atau titik stasioner, terjadi saat $f'(x) = 0$. Secara umum titik ekstrem terdiri atas titik ekstrem minimum ($f(c) < f(x)$ di sekitar $c$) dan titik ekstrem maksimum ($f(c) > f(x)$ di sekitar $c$)."
+              ],
+              "bullets": []
+            },
+            {
+              "heading": "b. Uji Turunan Pertama",
+              "paragraphs": [
+                "Untuk fungsi kontinu $f(x)$ yang memiliki titik ekstrem $(c, f(c))$ dalam interval terbuka $(a, b)$:"
+              ],
+              "bullets": [
+                "$f(x)$ memiliki **nilai balik minimum** pada $c$ jika $f'(x) < 0$ dalam $(a, c)$ dan $f'(x) > 0$ dalam $(c, b)$ ($f'(x)$ berubah tanda dari negatif ke positif).",
+                "$f(x)$ memiliki **nilai balik maksimum** pada $c$ jika $f'(x) > 0$ dalam $(a, c)$ dan $f'(x) < 0$ dalam $(c, b)$ ($f'(x)$ berubah tanda dari positif ke negatif).",
+                "$f(x)$ tidak memiliki nilai balik maksimum maupun minimum pada $c$ jika $f'(x)$ memiliki tanda yang sama dalam $(a, c)$ dan $(c, b)$."
+              ]
+            },
+            {
+              "heading": "c. Uji Turunan Kedua",
+              "paragraphs": [
+                "Turunan dari fungsi $f'(x)$ dinotasikan sebagai $f''(x)$ (turunan kedua). Untuk titik stasioner $c$ yang memenuhi $f'(c) = 0$ berlaku ketentuan:"
+              ],
+              "bullets": [
+                "Jika $f''(c) < 0$, maka $f(c)$ adalah **nilai balik maksimum**.",
+                "Jika $f''(c) > 0$, maka $f(c)$ adalah **nilai balik minimum**.",
+                "Jika $f''(c) = 0$, maka perlu uji turunan pertama untuk mengetahui jenis $f(c)$."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1: Uji Turunan Kedua",
+              "question": "Tentukan nilai-nilai ekstrem dan jenisnya dari kurva $f(x) = \\frac{1}{3}x^3 - x^2 - 3x + 2$ dengan uji turunan kedua.",
+              "steps": [
+                "**Langkah 1 (Menentukan $f'(x)$ dan $f''(x)$)**: $f'(x) = x^2 - 2x - 3$ dan $f''(x) = 2x - 2$.",
+                "**Langkah 2 (Menentukan titik ekstrem saat $f'(x) = 0$)**: $x^2 - 2x - 3 = 0 \\implies (x - 3)(x + 1) = 0$, diperoleh $x = 3$ atau $x = -1$.",
+                "Untuk $x = 3$: $f(3) = \\frac{1}{3}(3)^3 - (3)^2 - 3(3) + 2 = -7 \\implies$ titik ekstrem $(3, -7)$.",
+                "Untuk $x = -1$: $f(-1) = \\frac{1}{3}(-1)^3 - (-1)^2 - 3(-1) + 2 = \\frac{11}{3} \\implies$ titik ekstrem $\\left(-1, \\frac{11}{3}\\right)$.",
+                "**Langkah 3 (Menentukan jenis dengan $f''(x) = 2x - 2$)**: untuk $x = 3$, $f''(3) = 2(3) - 2 = 4 > 0$, sehingga $(3, -7)$ titik balik minimum dengan nilai balik minimum $-7$.",
+                "Untuk $x = -1$, $f''(-1) = 2(-1) - 2 = -4 < 0$, sehingga $\\left(-1, \\frac{11}{3}\\right)$ titik balik maksimum dengan nilai balik maksimum $\\frac{11}{3}$."
+              ]
+            }
+          ],
+          "videos": [
+            {
+              "title": "Titik Ekstrem, Nilai Balik Minimum, dan Nilai Balik Maksimum",
+              "youtubeId": "0nYPtK8qDPg",
+              "url": "https://youtu.be/0nYPtK8qDPg?si=2y5dOpRRDQ8p2HLe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bab-4",
+      "number": 4,
+      "title": "Aplikasi Turunan Fungsi di Berbagai Bidang Ilmu",
+      "description": "Penerapan turunan untuk masalah kecepatan, percepatan, bentuk limit tak tentu, serta optimasi nilai maksimum dan minimum.",
+      "accentClass": "from-purple-600/25 via-cyan-600/15 to-transparent border-cyan-400/35",
+      "badgeClass": "border-cyan-400/40 bg-cyan-500/20 text-cyan-200",
+      "lkm": {
+        "id": "lkm-bab-4",
+        "title": "LKM BAB 4",
+        "subtitle": "Lembar Kerja Murid — Aplikasi Turunan di Berbagai Bidang Ilmu",
+        "instructions": "Buka tautan Canva LKM untuk mengakses lembar kerja Bab 4, lalu arahkan siswa mengumpulkan hasil kerja melalui tautan Pengumpulan LKM.",
+        "canvaUrl": "https://canva.link/cd5afxjgg7b4pdx",
+        "submissionUrl": "https://drive.google.com/drive/folders/1Z3h1ezlh7LfXl0AsCdRmGngaswGyT-YI"
+      },
+      "subchapters": [
+        {
+          "id": "bab-4-a",
+          "letter": "a",
+          "title": "Aplikasi Turunan di Bidang Fisika, Optimasi, dan Keilmuan Lain",
+          "status": "published",
+          "summary": "Penggunaan turunan untuk kecepatan/percepatan, limit tak tentu, dan titik optimum (maksimum/minimum).",
+          "sections": [
+            {
+              "heading": "Penerapan Turunan di Berbagai Bidang Keilmuan",
+              "paragraphs": [
+                "Konsep turunan fungsi dapat digunakan untuk memecahkan permasalahan dalam berbagai bidang keilmuan selain matematika, di antaranya:"
+              ],
+              "bullets": [
+                "1. Penggunaan turunan fungsi dalam memecahkan permasalahan yang berkaitan dengan **percepatan dan kecepatan**;",
+                "2. Penggunaan turunan fungsi **tak tentu** dari sebuah limit fungsi; serta",
+                "3. Penggunaan turunan fungsi untuk memecahkan masalah yang berkaitan dengan **titik optimum** (nilai maksimum dan nilai minimum)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "title": "Contoh 1 (Kinematika): Ketinggian dan Kecepatan Peluru",
+              "question": "Sebuah peluru ditembakkan vertikal ke atas dengan kecepatan awal $50\\text{ m/s}$. Ketinggian peluru dalam $h$ meter terhadap titik asal setelah $t$ detik ditentukan oleh $h(t) = 50t - 5t^2$. (a) Tentukan $h$ pada $t = 0, 5, 10$ detik. (b) Tentukan kecepatan peluru pada $t = 3, 5, 7$ detik.",
+              "steps": [
+                "**Bagian (a) — Ketinggian $h(t)$**: untuk $t = 0$, $h(0) = 50(0) - 5(0)^2 = 0\\text{ m}$; untuk $t = 5$, $h(5) = 50(5) - 5(5)^2 = 125\\text{ m}$; untuk $t = 10$, $h(10) = 50(10) - 5(10)^2 = 0\\text{ m}$.",
+                "**Bagian (b) — Persamaan kecepatan**: menggunakan turunan pertama diperoleh $$v = \\frac{dh}{dt} = \\frac{d}{dt}(50t - 5t^2) = 50 - 10t$$",
+                "Kecepatan saat $t = 3$ detik: $v = 50 - 10(3) = 20\\text{ m/s}$.",
+                "Kecepatan saat $t = 5$ detik: $v = 50 - 10(5) = 0\\text{ m/s}$.",
+                "Kecepatan saat $t = 7$ detik: $v = 50 - 10(7) = -20\\text{ m/s}$. Hasil ini menunjukkan bahwa semakin lama waktu tempuh ke atas, kecepatan peluru semakin melambat hingga berbalik arah."
+              ]
+            },
+            {
+              "title": "Contoh 2 (Optimasi): Volume Maksimum Kotak Karton",
+              "question": "Sebuah kotak dibuat dari selembar karton persegi sepanjang $18\\text{ cm}$ dengan cara memotong persegi identik pada keempat pojok karton, kemudian melipat sisi-sisinya ke atas. Tentukan ukuran kotak agar volume kotak yang dibuat maksimum.",
+              "steps": [
+                "Misalkan $x$ adalah sisi persegi yang dipotong dan $V$ adalah volume kotak, maka panjang $p = 18 - 2x$, lebar $l = 18 - 2x$, dan tinggi $t = x$.",
+                "Volume kotak: $$V = p \\cdot l \\cdot t = (18 - 2x)(18 - 2x)(x) = 324x - 72x^2 + 4x^3$$",
+                "Gunakan syarat stasioner $V'(x) = 0$: $$V'(x) = 324 - 144x + 12x^2 = 12(x - 9)(x - 3) = 0$$",
+                "Diperoleh $x_1 = 9$ atau $x_2 = 3$. Karena $0 \\le x \\le 9$, tiga titik uji pada batas dan titik kritis adalah $0, 3,$ dan $9$:",
+                "$V(0) = 0$, $V(3) = 324(3) - 72(3)^2 + 4(3)^3 = 432$, dan $V(9) = 0$.",
+                "Karena volume tidak mungkin bernilai $0$, volume maksimumnya adalah $432\\text{ cm}^3$ saat $x = 3\\text{ cm}$. Jadi ukuran kotak adalah panjang $12\\text{ cm}$, lebar $12\\text{ cm}$, dan tinggi $3\\text{ cm}$."
+              ]
+            }
+          ],
+          "videos": [
+            {
+              "title": "Aplikasi Turunan Fungsi di Berbagai Bidang Ilmu",
+              "youtubeId": "3SlbzzBOGYU",
+              "url": "https://youtu.be/3SlbzzBOGYU?si=XpHf5KBM7F2MwqBB"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

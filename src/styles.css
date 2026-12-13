@@ -1,0 +1,230 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Poppins", sans-serif;
+  --font-sans: "Lato", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.75rem;
+  --background: #0a0618;
+  --foreground: #f4f0ff;
+  --card: #150e2e;
+  --card-foreground: var(--foreground);
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #4c1d95;
+  --secondary-foreground: #ede9fe;
+  --muted: #211747;
+  --muted-foreground: #b8aedb;
+  --accent: #312166;
+  --accent-foreground: #f5f3ff;
+  --success: #34d399;
+  --destructive: #f43f5e;
+  --border: rgba(167, 139, 250, 0.24);
+  --input: rgba(167, 139, 250, 0.28);
+  --ring: #a78bfa;
+  --ink: #05030d;
+  --ink-foreground: #ffffff;
+  --grid: linear-gradient(rgba(167, 139, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.08) 1px, transparent 1px);
+  --shadow-card: 0 0 0 1px rgba(167, 139, 250, 0.12), 0 18px 40px -22px rgba(109, 40, 217, 0.65);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility bg-galaxy {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(168, 85, 247, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 86% 12%, rgba(99, 102, 241, 0.22) 0%, transparent 38%),
+    radial-gradient(circle at 74% 82%, rgba(217, 70, 239, 0.16) 0%, transparent 40%),
+    radial-gradient(1.2px 1.2px at 18px 24px, rgba(245, 243, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 96px 74px, rgba(196, 181, 253, 0.65) 50%, transparent 100%),
+    radial-gradient(1px 1px at 160px 38px, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    220px 140px,
+    260px 180px,
+    190px 120px;
+}
+
+@utility bg-nebula {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 48%, #a21caf 100%);
+}
+
+@utility bg-graph {
+  background-image: var(--grid);
+  background-size: 28px 28px;
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility formula {
+  font-family: var(--font-mono);
+  background: var(--muted);
+  border-left: 3px solid var(--primary);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  overflow-x: auto;
+}
+
+@utility bg-sidebar-grad {
+  background: linear-gradient(180deg, rgba(27, 16, 61, 0.96) 0%, rgba(15, 9, 34, 0.98) 100%);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+input:not([type="checkbox"]),
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: rgba(15, 10, 36, 0.92);
+  color: var(--foreground);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.math-visual {
+  position: relative;
+  width: 210px;
+  height: 170px;
+  flex-shrink: 0;
+  color: var(--primary-foreground);
+}
+.math-visual > span {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  font: 34px var(--font-mono);
+}
+.math-visual svg {
+  position: absolute;
+  inset: 40px 0 0;
+  width: 185px;
+  height: 110px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.math-visual .secant {
+  stroke: #e9d5ff;
+  stroke-dasharray: 5 5;
+}
+.math-visual small {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font: 14px var(--font-mono);
+}
+@media (max-width: 640px) {
+  .math-visual {
+    display: none;
+  }
+}
+.formula-katex .katex-display {
+  margin: 0.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "quizzes": [
+    {
+      "id": "kuis-bab-1",
+      "babNumber": 1,
+      "babTitle": "Definisi Turunan Fungsi",
+      "title": "KUIS BAB I",
+      "description": "Evaluasi uraian mengenai limit trigonometri, kontinuitas fungsi, garis sekan, definisi limit turunan, serta Notasi Newton dan Leibniz.",
+      "accentClass": "from-violet-600/25 via-purple-600/15 to-transparent border-violet-400/35",
+      "badgeClass": "border-violet-400/40 bg-violet-500/20 text-violet-200",
+      "questions": [
+        {
+          "id": "kuis-1-1",
+          "number": 1,
+          "prompt": "Hitunglah nilai dari: $$\\lim_{x \\to 0} \\frac{\\sin 4x + \\tan 2x}{3x}$$",
+          "steps": [
+            "Pisahkan bentuk pecahan terlebih dahulu:",
+            "$$\\lim_{x \\to 0} \\frac{\\sin 4x + \\tan 2x}{3x} = \\lim_{x \\to 0} \\frac{\\sin 4x}{3x} + \\lim_{x \\to 0} \\frac{\\tan 2x}{3x}$$",
+            "$$= \\frac{4}{3} + \\frac{2}{3} = \\frac{6}{3} = 2$$"
+          ],
+          "answerKey": "$2$"
+        },
+        {
+          "id": "kuis-1-2",
+          "number": 2,
+          "prompt": "Selidiki apakah fungsi berikut kontinu di $x = 1$: $$f(x) = \\begin{cases} 3x + 2, & \\text{untuk } x \\neq 1 \\\\ 5, & \\text{untuk } x = 1 \\end{cases}$$",
+          "steps": [
+            "Periksa tiga syarat kekontinuan fungsi di $x = 1$:",
+            "1. **Nilai $f(1)$**: Berdasarkan aturan fungsi untuk $x = 1$, diperoleh $f(1) = 5$ (ada).",
+            "2. **Nilai $\\lim_{x \\to 1} f(x)$**: $$\\lim_{x \\to 1} f(x) = \\lim_{x \\to 1} (3x + 2) = 3(1) + 2 = 5 \\text{ (ada)}$$",
+            "3. **Perbandingan limit dan nilai fungsi**: Karena $\\lim_{x \\to 1} f(x) = 5$ dan $f(1) = 5$, maka $\\lim_{x \\to 1} f(x) = f(1)$."
+          ],
+          "answerKey": "Fungsi $f(x)$ kontinu di $x = 1$ karena ketiga syarat kekontinuan terpenuhi."
+        },
+        {
+          "id": "kuis-1-3",
+          "number": 3,
+          "prompt": "Diketahui fungsi kontinu $f(x) = x^2 + 3x$. Tentukan kemiringan garis sekan yang menghubungkan titik $P$ dengan absis $x_1 = 2$ dan titik $R$ dengan pertambahan $\\Delta x = 1$.",
+          "steps": [
+            "Gunakan rumus kemiringan garis sekan: $$m = \\frac{f(x_1 + \\Delta x) - f(x_1)}{\\Delta x}$$",
+            "Dengan $x_1 = 2$ dan $\\Delta x = 1$:",
+            "$f(2) = 2^2 + 3(2) = 4 + 6 = 10$",
+            "$f(2 + 1) = f(3) = 3^2 + 3(3) = 9 + 9 = 18$",
+            "$$m = \\frac{18 - 10}{1} = \\frac{8}{1} = 8$$"
+          ],
+          "answerKey": "$8$"
+        },
+        {
+          "id": "kuis-1-4",
+          "number": 4,
+          "prompt": "Dengan menggunakan definisi limit turunan $f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}$, tentukan turunan pertama dari $f(x) = 2x^2 - 5x$.",
+          "steps": [
+            "Substitusikan ke definisi turunan:",
+            "$$f(x + h) = 2(x + h)^2 - 5(x + h) = 2(x^2 + 2xh + h^2) - 5x - 5h = 2x^2 + 4xh + 2h^2 - 5x - 5h$$",
+            "$$f(x + h) - f(x) = (2x^2 + 4xh + 2h^2 - 5x - 5h) - (2x^2 - 5x) = 4xh + 2h^2 - 5h$$",
+            "Hitung limitnya: $$f'(x) = \\lim_{h \\to 0} \\frac{h(4x + 2h - 5)}{h} = \\lim_{h \\to 0} (4x + 2h - 5) = 4x + 2(0) - 5 = 4x - 5$$"
+          ],
+          "answerKey": "$f'(x) = 4x - 5$"
+        },
+        {
+          "id": "kuis-1-5",
+          "number": 5,
+          "prompt": "Diketahui fungsi $y = x^3 + 4x$. Tuliskan turunan pertamanya menggunakan Notasi Newton dan Notasi Leibniz, lalu tentukan nilainya saat $x = 2$.",
+          "steps": [
+            "**Notasi Newton**: $y' = 3x^2 + 4$",
+            "**Notasi Leibniz**: $$\\frac{dy}{dx} = 3x^2 + 4$$",
+            "**Nilai saat $x = 2$**: $$\\left.\\frac{dy}{dx}\\right|_{x=2} = 3(2)^2 + 4 = 3(4) + 4 = 12 + 4 = 16$$"
+          ],
+          "answerKey": "$y' = 3x^2 + 4$ atau $\\frac{dy}{dx} = 3x^2 + 4$, dengan nilai $16$ saat $x = 2$."
+        }
+      ]
+    },
+    {
+      "id": "kuis-bab-2",
+      "babNumber": 2,
+      "babTitle": "Sifat-Sifat Turunan Fungsi",
+      "title": "KUIS BAB II",
+      "description": "Evaluasi uraian mengenai sifat operasi turunan, aturan perkalian, aturan rantai, turunan trigonometri, dan turunan eksponensial.",
+      "accentClass": "from-indigo-600/25 via-blue-600/15 to-transparent border-indigo-400/35",
+      "badgeClass": "border-indigo-400/40 bg-indigo-500/20 text-indigo-200",
+      "questions": [
+        {
+          "id": "kuis-2-1",
+          "number": 1,
+          "prompt": "Jika $f(x) = (2x + 3)(x^2 + 3x + 5)^2$, maka $f'(-2)$ adalah...",
+          "steps": [
+            "Gunakan aturan perkalian dan aturan rantai dengan $u(x) = 2x + 3$ dan $v(x) = (x^2 + 3x + 5)^2$:",
+            "$$f'(x) = 2(x^2 + 3x + 5)^2 + (2x + 3) \\cdot 2(x^2 + 3x + 5)(2x + 3)$$",
+            "Substitusikan $x = -2$: $x^2 + 3x + 5 = (-2)^2 + 3(-2) + 5 = 3$ dan $2x + 3 = -1$, sehingga:",
+            "$$f'(-2) = 2(3)^2 + (-1) \\cdot 2(3)(-1) = 18 + 6 = 24$$"
+          ],
+          "answerKey": "$24$"
+        },
+        {
+          "id": "kuis-2-2",
+          "number": 2,
+          "prompt": "Diketahui $f(x) = x^2 + 5x - 3$ dan $g(x) = 2x^2 - 3x + 4$. Jika $h(x) = 4f(x) - g(x)$, maka $h'(-5)$ adalah...",
+          "steps": [
+            "Tentukan turunan masing-masing: $f'(x) = 2x + 5$ dan $g'(x) = 4x - 3$.",
+            "Dengan sifat linearitas turunan: $h'(x) = 4f'(x) - g'(x)$.",
+            "*(Mengikuti penyelesaian pada dokumen draf)*: hasil yang dicantumkan pada dokumen adalah $-17$."
+          ],
+          "answerKey": "$-17$"
+        },
+        {
+          "id": "kuis-2-3",
+          "number": 3,
+          "prompt": "Jika $f(x) = x^3 \\sin x$, maka $f'(x)$ sama dengan...",
+          "steps": [
+            "Gunakan sifat turunan hasil kali fungsi $u(x) = x^3$ dan $v(x) = \\sin x$:",
+            "$$f'(x) = u'(x)v(x) + u(x)v'(x)$$",
+            "*(Mengikuti penyelesaian pada dokumen draf)*: $3x^3 \\sin x + x^3 \\cos x$."
+          ],
+          "answerKey": "$3x^3 \\sin x + x^3 \\cos x$"
+        },
+        {
+          "id": "kuis-2-4",
+          "number": 4,
+          "prompt": "Nilai turunan pertama dari $f(x) = 4 \\sin(3x) \\cos(2x)$ pada $x = \\frac{\\pi}{6}$ adalah...",
+          "steps": [
+            "Gunakan identitas $2\\sin A \\cos B = \\sin(A + B) + \\sin(A - B)$ sehingga:",
+            "$$f(x) = 2(\\sin 5x + \\sin x)$$",
+            "Turunkan terhadap $x$: $$f'(x) = 2(5\\cos 5x + \\cos x)$$",
+            "Substitusikan $x = \\frac{\\pi}{6}$: $$f'\\left(\\frac{\\pi}{6}\\right) = 2\\left(5\\cos\\frac{5\\pi}{6} + \\cos\\frac{\\pi}{6}\\right) = 2\\left(-\\frac{5\\sqrt{3}}{2} + \\frac{\\sqrt{3}}{2}\\right) = -4\\sqrt{3}$$"
+          ],
+          "answerKey": "$-4\\sqrt{3}$"
+        },
+        {
+          "id": "kuis-2-5",
+          "number": 5,
+          "prompt": "Jika $f(x) = 2^{(x^2 - 4x + 3)}$, maka nilai $f'(x)$ adalah...",
+          "steps": [
+            "Misalkan pangkatnya $g(x) = x^2 - 4x + 3$ dengan $g'(x) = 2x - 4$.",
+            "Dengan aturan rantai dan sifat turunan eksponensial *(mengikuti penyelesaian pada dokumen draf)*: $(2x - 4)2^{(x^2 - 4x + 3)}$."
+          ],
+          "answerKey": "$(2x - 4)2^{(x^2 - 4x + 3)}$"
+        }
+      ]
+    },
+    {
+      "id": "kuis-bab-3",
+      "babNumber": 3,
+      "babTitle": "Aplikasi Turunan Fungsi",
+      "title": "KUIS BAB III",
+      "description": "Evaluasi uraian mengenai persamaan garis singgung kurva, interval fungsi naik/turun, serta titik balik maksimum dan minimum.",
+      "accentClass": "from-fuchsia-600/25 via-pink-600/15 to-transparent border-fuchsia-400/35",
+      "badgeClass": "border-fuchsia-400/40 bg-fuchsia-500/20 text-fuchsia-200",
+      "questions": [
+        {
+          "id": "kuis-3-1",
+          "number": 1,
+          "prompt": "Tentukan persamaan garis singgung dari kurva $y = 2x^2 - 3x + 5$ pada titik yang berordinat $4$.",
+          "steps": [
+            "**Langkah 1 (Menentukan nilai $x$)**: substitusi $y = 4 \\implies 4 = 2x^2 - 3x + 5 \\implies 2x^2 - 3x + 1 = 0 \\implies (2x - 1)(x - 1) = 0$, sehingga $x = \\frac{1}{2}$ atau $x = 1$. Titiknya adalah $\\left(\\frac{1}{2}, 4\\right)$ dan $(1, 4)$.",
+            "**Langkah 2 (Menentukan turunan pertama)**: $y' = 4x - 3$.",
+            "**Langkah 3 (Menentukan gradien)**: untuk $x = \\frac{1}{2}$, $m = 4\\left(\\frac{1}{2}\\right) - 3 = -1$; untuk $x = 1$, $m = 4(1) - 3 = 1$.",
+            "**Langkah 4 (Persamaan garis singgung $y - y_1 = m(x - x_1)$)**: pada $\\left(\\frac{1}{2}, 4\\right)$ diperoleh $y - 4 = -1\\left(x - \\frac{1}{2}\\right) \\implies y = -x + \\frac{9}{2}$; pada $(1, 4)$ diperoleh $y - 4 = 1(x - 1) \\implies y = x + 3$."
+          ],
+          "answerKey": "$y = -x + \\frac{9}{2}$ dan $y = x + 3$"
+        },
+        {
+          "id": "kuis-3-2",
+          "number": 2,
+          "prompt": "Tentukan persamaan garis singgung di titik potong fungsi $y = 2x^2 - 3x + 7$ dengan garis $y = 4x + 1$.",
+          "steps": [
+            "**Langkah 1 (Titik potong kedua fungsi)**: $2x^2 - 3x + 7 = 4x + 1 \\implies 2x^2 - 7x + 6 = 0 \\implies (2x - 3)(x - 2) = 0$, diperoleh $x = \\frac{3}{2}$ atau $x = 2$. Dengan $y = 4x + 1$, diperoleh titik $\\left(\\frac{3}{2}, 7\\right)$ dan $(2, 9)$.",
+            "**Langkah 2 (Turunan pertama)**: $f'(x) = 4x - 3$.",
+            "**Langkah 3 (Gradien garis singgung)**: untuk $x = \\frac{3}{2}$, $m = 4\\left(\\frac{3}{2}\\right) - 3 = 3$; untuk $x = 2$, $m = 4(2) - 3 = 5$.",
+            "**Langkah 4 (Persamaan garis singgung)**: pada $\\left(\\frac{3}{2}, 7\\right)$ diperoleh $y - 7 = 3\\left(x - \\frac{3}{2}\\right) \\implies y = 3x + \\frac{5}{2}$; pada $(2, 9)$ diperoleh $y - 9 = 5(x - 2) \\implies y = 5x - 1$."
+          ],
+          "answerKey": "$y = 3x + \\frac{5}{2}$ dan $y = 5x - 1$"
+        },
+        {
+          "id": "kuis-3-3",
+          "number": 3,
+          "prompt": "Tentukan interval fungsi naik dan fungsi turun pada kurva $f(x) = x^4 - 8x^3 + 18x^2 - 24$.",
+          "steps": [
+            "**Langkah 1 (Turunan pertama)**: $f'(x) = 4x^3 - 24x^2 + 36x = 4x(x^2 - 6x + 9) = 4x(x - 3)^2$.",
+            "**Langkah 2 (Titik kritis)**: $f'(x) = 0 \\implies 4x(x - 3)^2 = 0 \\implies x = 0$ atau $x = 3$.",
+            "**Langkah 3 (Uji tanda $f'(x)$)**: pada $x < 0$ ($x = -1$) bertanda negatif ($-$); pada $0 < x < 3$ ($x = 1$) bertanda positif ($+$); pada $x > 3$ ($x = 4$) bertanda positif ($+$).",
+            "**Langkah 4 (Interval naik dan turun)**: pada $x = 3$, turunan bernilai nol tetapi tandanya tidak berubah sehingga bukan titik ekstrem. Fungsi turun pada $(-\\infty, 0)$ dan fungsi naik pada $(0, 3) \\cup (3, \\infty)$."
+          ],
+          "answerKey": "Fungsi naik: $(0, 3) \\cup (3, \\infty)$ dan fungsi turun: $(-\\infty, 0)$"
+        },
+        {
+          "id": "kuis-3-4",
+          "number": 4,
+          "prompt": "Tentukan titik balik maksimum dari $f(x) = \\frac{1}{4}x^2 - 2$.",
+          "steps": [
+            "**Langkah 1 (Turunan pertama)**: $f'(x) = \\frac{1}{4}(2x) = \\frac{1}{2}x$.",
+            "**Langkah 2 (Titik kritis)**: $f'(x) = 0 \\implies \\frac{1}{2}x = 0 \\implies x = 0$.",
+            "**Langkah 3 (Turunan kedua)**: $f''(x) = \\frac{1}{2}$, karena $f''(0) = \\frac{1}{2} > 0$ maka titik kritis tersebut merupakan titik balik minimum.",
+            "**Langkah 4 (Nilai $y$)**: $f(0) = \\frac{1}{4}(0)^2 - 2 = -2$, sehingga diperoleh titik baliknya $(0, -2)$."
+          ],
+          "answerKey": "$(0, -2)$"
+        },
+        {
+          "id": "kuis-3-5",
+          "number": 5,
+          "prompt": "Tentukan titik balik minimum dari $f(x) = x^3 - 6x^2 + 9x + 4$.",
+          "steps": [
+            "**Langkah 1 (Turunan pertama)**: $f'(x) = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x - 1)(x - 3)$.",
+            "**Langkah 2 (Titik kritis)**: $f'(x) = 0 \\implies 3(x - 1)(x - 3) = 0 \\implies x = 1$ atau $x = 3$.",
+            "**Langkah 3 (Turunan kedua)**: $f''(x) = 6x - 12$. Untuk $x = 1$, $f''(1) = -6 < 0$ (titik balik maksimum); untuk $x = 3$, $f''(3) = 6 > 0$ (titik balik minimum).",
+            "**Langkah 4 (Koordinat titik balik minimum)**: $f(3) = 3^3 - 6(3)^2 + 9(3) + 4 = 27 - 54 + 27 + 4 = 4$, sehingga titik balik minimumnya adalah $(3, 4)$."
+          ],
+          "answerKey": "$(3, 4)$"
+        }
+      ]
+    },
+    {
+      "id": "kuis-bab-4",
+      "babNumber": 4,
+      "babTitle": "Aplikasi Turunan Fungsi di Berbagai Bidang Ilmu",
+      "title": "KUIS BAB IV",
+      "description": "Evaluasi uraian masalah kontekstual optimasi biaya, keuntungan maksimum, bilangan minimum, talang air, dan luas persegi panjang maksimum.",
+      "accentClass": "from-purple-600/25 via-cyan-600/15 to-transparent border-cyan-400/35",
+      "badgeClass": "border-cyan-400/40 bg-cyan-500/20 text-cyan-200",
+      "questions": [
+        {
+          "id": "kuis-4-1",
+          "number": 1,
+          "prompt": "Biaya pembangunan sebuah jembatan dinyatakan dengan fungsi: $$y = 3x^2 - 900x + 120.000$$ dengan $x$ menyatakan waktu pembangunan dalam hari dan $y$ menyatakan biaya pembangunan dalam ratusan ribu rupiah. Agar biaya pembangunan minimum, jembatan tersebut harus diselesaikan dalam waktu ....",
+          "steps": [
+            "Syarat biaya pembangunan minimum adalah turunan pertama $y' = 0$:",
+            "$$y' = 6x - 900 = 0 \\implies x = \\frac{900}{6} = 150$$"
+          ],
+          "answerKey": "$150$ hari"
+        },
+        {
+          "id": "kuis-4-2",
+          "number": 2,
+          "prompt": "Keuntungan produksi sebuah barang dalam suatu perusahaan dinyatakan dengan fungsi: $$f(x) = 225x - x^2$$ dengan $f(x)$ menyatakan keuntungan dalam rupiah dan $x$ menyatakan jumlah barang yang diproduksi. Berdasarkan fungsi tersebut, jumlah barang yang harus diproduksi agar keuntungan maksimum adalah ....",
+          "steps": [
+            "Syarat keuntungan maksimum adalah $f'(x) = 0$:",
+            "$$f'(x) = 225 - 2x = 0 \\implies x = 112{,}5$$",
+            "Karena jumlah barang berupa bilangan bulat, produksi optimum adalah $112$ atau $113$ barang."
+          ],
+          "answerKey": "$112$ atau $113$ barang"
+        },
+        {
+          "id": "kuis-4-3",
+          "number": 3,
+          "prompt": "Tentukan dua bilangan real positif yang mempunyai hasil kali $80$ sehingga jumlah kedua bilangan tersebut minimum. Tentukan pula nilai jumlah minimumnya.",
+          "steps": [
+            "Misalkan jumlah kedua bilangan $S = x + y$. Karena $xy = 80$, maka $y = \\frac{80}{x}$ sehingga $S = x + \\frac{80}{x}$.",
+            "Menggunakan ketaksamaan AM-GM: $$S \\ge 2\\sqrt{x \\cdot \\frac{80}{x}} = 2\\sqrt{80} = 8\\sqrt{5}$$",
+            "Kesamaan terjadi ketika $x = \\frac{80}{x} \\implies x^2 = 80 \\implies x = 4\\sqrt{5}$, sehingga $y = \\frac{80}{4\\sqrt{5}} = 4\\sqrt{5}$."
+          ],
+          "answerKey": "$8\\sqrt{5}$"
+        },
+        {
+          "id": "kuis-4-4",
+          "number": 4,
+          "prompt": "Sebuah talang air akan dibuat dari pelat seng dengan lebar $30\\text{ cm}$. Kedua sisi pelat seng dilipat ke atas dengan panjang lipatan yang sama sehingga terbentuk penampang talang berbentuk persegi panjang. Tentukan ukuran tinggi lipatan dan lebar alas talang agar luas penampang talang maksimum. Hitung pula luas maksimum penampang tersebut.",
+          "steps": [
+            "Misalkan tinggi lipatan $x\\text{ cm}$, maka lebar alas talang menjadi $30 - 2x$.",
+            "Luas penampang talang: $$L = x(30 - 2x) = 30x - 2x^2$$",
+            "Diperoleh $a = -2, b = 30$. Luas maksimum terjadi ketika: $$x = -\\frac{b}{2a} = -\\frac{30}{2(-2)} = 7{,}5\\text{ cm}$$",
+            "Lebar alas talang: $30 - 2(7{,}5) = 15\\text{ cm}$, sehingga luas maksimumnya: $$L_{\\max} = 7{,}5(15) = 112{,}5\\text{ cm}^2$$"
+          ],
+          "answerKey": "$112{,}5\\text{ cm}^2$"
+        },
+        {
+          "id": "kuis-4-5",
+          "number": 5,
+          "prompt": "Diketahui sebuah kurva mempunyai persamaan: $$y = 12 - x^2$$ Sebuah persegi panjang $ABCD$ dibentuk dengan dua titik sudut bagian atas berada pada kurva dan dua titik sudut bagian bawah berada pada sumbu $X$. Persegi panjang tersebut simetris terhadap sumbu $Y$. Tentukan luas maksimum persegi panjang $ABCD$.",
+          "steps": [
+            "Misalkan koordinat titik sudut kanan atas persegi panjang adalah $(x, 12 - x^2)$. Karena simetris terhadap sumbu $Y$, panjang $p = 2x$ dan tinggi $l = 12 - x^2$.",
+            "Luas persegi panjang: $$L = p \\times l = 2x(12 - x^2) = 24x - 2x^3$$",
+            "Turunkan fungsi luas dan gunakan syarat maksimum $L' = 0$: $$L' = 24 - 6x^2 = 0 \\implies 6x^2 = 24 \\implies x^2 = 4 \\implies x = 2$$",
+            "Tinggi $l = 12 - 2^2 = 8$ dan panjang $p = 2(2) = 4$, maka luas maksimum: $$L_{\\max} = 4 \\times 8 = 32\\text{ satuan luas}$$"
+          ],
+          "answerKey": "$32$"
+        }
+      ]
+    }
+  ]
+}
