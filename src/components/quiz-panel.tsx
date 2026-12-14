@@ -22,6 +22,7 @@ import { INITIAL_STUDENTS } from "@/lib/students";
 
 interface QuizPanelProps {
   manage: boolean;
+  currentStudentName?: string;
   deadlines: Record<string, string | null | undefined>;
   onSaveDeadline: (quizId: string, rawDatetimeLocal: string) => void;
   submissionsByQuiz: Record<string, QuizSubmission[]>;
@@ -35,6 +36,7 @@ type QuizTabMode = "submit" | "key";
  */
 export function QuizPanel({
   manage,
+  currentStudentName,
   deadlines,
   onSaveDeadline,
   submissionsByQuiz,
@@ -42,7 +44,10 @@ export function QuizPanel({
 }: QuizPanelProps) {
   const [selectedQuizId, setSelectedQuizId] = useState<string | null>(null);
   const [tab, setTab] = useState<QuizTabMode>("submit");
-  const [studentName, setStudentName] = useState(INITIAL_STUDENTS[0]?.name ?? "");
+  const [studentName, setStudentName] = useState(
+    currentStudentName || INITIAL_STUDENTS[0]?.name || "",
+  );
+  const submitterName = manage ? studentName : currentStudentName || studentName;
   const [draftAnswers, setDraftAnswers] = useState<Record<string, string>>({});
   const [submitNotice, setSubmitNotice] = useState("");
 
@@ -63,14 +68,14 @@ export function QuizPanel({
 
     function handleFormSubmit(e: React.FormEvent) {
       e.preventDefault();
-      if (!activeQuiz || expired || !allAnswered || !studentName.trim()) return;
+      if (!activeQuiz || expired || !allAnswered || !submitterName.trim()) return;
       const cleaned: Record<string, string> = {};
       for (const q of activeQuiz.questions) {
         cleaned[q.id] = (draftAnswers[q.id] ?? "").trim();
       }
-      onSubmitQuiz(activeQuiz.id, studentName.trim(), cleaned);
+      onSubmitQuiz(activeQuiz.id, submitterName.trim(), cleaned);
       setDraftAnswers({});
-      setSubmitNotice(`Jawaban ${activeQuiz.title} untuk ${studentName.trim()} berhasil dikirim.`);
+      setSubmitNotice(`Jawaban ${activeQuiz.title} untuk ${submitterName.trim()} berhasil dikirim.`);
     }
 
     return (
@@ -128,14 +133,16 @@ export function QuizPanel({
             <FileText className="size-4" />
             Soal Uraian &amp; Submit
           </Button>
-          <Button
-            type="button"
-            variant={tab === "key" ? "default" : "ghost"}
-            onClick={() => setTab("key")}
-          >
-            <KeyRound className="size-4" />
-            Kunci Jawaban &amp; Rekap ({submissions.length})
-          </Button>
+          {manage && (
+            <Button
+              type="button"
+              variant={tab === "key" ? "default" : "ghost"}
+              onClick={() => setTab("key")}
+            >
+              <KeyRound className="size-4" />
+              Kunci Jawaban &amp; Rekap ({submissions.length})
+            </Button>
+          )}
         </div>
 
         {submitNotice && (
@@ -147,35 +154,39 @@ export function QuizPanel({
               <CheckCircle2 className="size-4 text-emerald-300" />
               {submitNotice}
             </span>
-            <Button type="button" size="sm" variant="outline" onClick={() => setTab("key")}>
-              <Eye className="size-3.5" />
-              Lihat Kunci Jawaban &amp; Rekap
-            </Button>
+            {manage && (
+              <Button type="button" size="sm" variant="outline" onClick={() => setTab("key")}>
+                <Eye className="size-3.5" />
+                Lihat Kunci Jawaban &amp; Rekap
+              </Button>
+            )}
           </div>
         )}
 
         {tab === "submit" ? (
           <form onSubmit={handleFormSubmit} className="space-y-5">
-            <div className="rounded-xl border bg-card/90 p-5 shadow-card">
-              <label className="field max-w-sm">
-                Nama Murid
-                <select
-                  aria-label="Pilih nama murid"
-                  value={studentName}
-                  onChange={(e) => setStudentName(e.target.value)}
-                >
-                  {INITIAL_STUDENTS.map((s) => (
-                    <option key={s.id} value={s.name}>
-                      {s.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <p className="mt-2 text-xs text-muted-foreground">
-                Pilih nama murid dan tuliskan penyelesaian uraian untuk setiap soal sebelum menekan
-                tombol submit.
-              </p>
-            </div>
+            {manage && (
+              <div className="rounded-xl border bg-card/90 p-5 shadow-card">
+                <label className="field max-w-sm">
+                  Nama Murid
+                  <select
+                    aria-label="Pilih nama murid"
+                    value={studentName}
+                    onChange={(e) => setStudentName(e.target.value)}
+                  >
+                    {INITIAL_STUDENTS.map((s) => (
+                      <option key={s.id} value={s.name}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Pilih nama murid dan tuliskan penyelesaian uraian untuk setiap soal sebelum menekan
+                  tombol submit.
+                </p>
+              </div>
+            )}
 
             {activeQuiz.questions.map((q) => (
               <div key={q.id} className="space-y-4 rounded-xl border bg-card/90 p-6 shadow-card">
@@ -220,7 +231,7 @@ export function QuizPanel({
                     Lihat Kunci Jawaban
                   </Button>
                 )}
-                <Button type="submit" disabled={expired || !allAnswered || !studentName.trim()}>
+                <Button type="submit" disabled={expired || !allAnswered || !submitterName.trim()}>
                   <Send className="size-4" />
                   Submit Jawaban Kuis
                 </Button>
@@ -314,8 +325,9 @@ export function QuizPanel({
         </p>
         <h1 className="text-3xl font-bold">Kuis Uraian &amp; Jadwal Kelas</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Tersedia 4 paket kuis uraian (Bab I–IV) lengkap dengan formulir submit murid dan kunci
-          jawaban guru.
+          {manage
+            ? "Tersedia 4 paket kuis uraian (Bab I–IV) lengkap dengan formulir submit murid dan kunci jawaban guru."
+            : "Tersedia 4 paket kuis uraian (Bab I–IV). Pilih bab, kerjakan soal, lalu kirim jawabanmu."}
         </p>
       </div>
 

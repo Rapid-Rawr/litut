@@ -30,3 +30,54 @@ export const assignRole = createServerFn({ method: 'POST' }).middleware([require
   const { error: addError } = await supabaseAdmin.from('user_roles').insert({ user_id: data.userId, role: data.role });
   if (addError) throw new Error(addError.message);
 });
+
+const attendanceStatusSchema = z.enum(['Hadir', 'Sakit', 'Izin', 'Alpha']);
+
+export const saveAttendance = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({
+  day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  records: z.array(z.object({ userId: z.string().uuid(), status: attendanceStatusSchema })),
+})).handler(async ({ data, context }) => {
+  const { data: roleRow } = await context.supabase.from('user_roles').select('role').eq('user_id', context.userId).maybeSingle();
+  if (roleRow?.role !== 'guru' && roleRow?.role !== 'admin') throw new Error('Hanya guru/admin yang dapat mencatat kehadiran.');
+  if (data.records.length === 0) {
+    const { error } = await context.supabase.from('attendance').delete().eq('day', data.day);
+    if (error) throw new Error(error.message);
+    return;
+  }
+  const rows = data.records.map((r) => ({ user_id: r.userId, day: data.day, status: r.status }));
+  const { error } = await context.supabase.from('attendance').upsert(rows, { onConflict: 'user_id,day' });
+  if (error) throw new Error(error.message);
+});
+
+export const saveSubchapterProgress = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({
+  materialId: z.string(),
+  completed: z.boolean(),
+})).handler(async ({ data, context }) => {
+  const { error } = await context.supabase.from('learning_activity').upsert({
+    user_id: context.userId,
+    material_id: data.materialId,
+    completed: data.completed,
+    viewed_at: new Date().toISOString(),
+  }, { onConflict: 'user_id,material_id' });
+  if (error) throw new Error(error.message);
+});
+
+export const saveLkmResponse = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({
+  materialId: z.string(),
+  response: z.string(),
+})).handler(async ({ data, context }) => {
+  const { error } = await context.supabase.from('lkm_responses').upsert({
+    user_id: context.userId,
+    material_id: data.materialId,
+    response: data.response,
+    submitted_at: new Date().toISOString(),
+  }, { onConflict: 'user_id,material_id' });
+  if (error) throw new Error(error.message);
+});
+
+export const saveReflection = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({
+  message: z.string().min(1),
+})).handler(async ({ data, context }) => {
+  const { error } = await context.supabase.from('reflections').insert({ user_id: context.userId, message: data.message });
+  if (error) throw new Error(error.message);
+});

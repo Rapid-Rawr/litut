@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -36,23 +36,23 @@ import {
 } from "@/lib/kuis-chapters";
 import {
   CHAPTERS,
-  loadLkmResponses,
-  loadSubchapterProgress,
-  saveLkmResponses,
-  saveSubchapterProgress,
   type LkmResponseMap,
   type SubchapterProgressMap,
 } from "@/lib/materi-chapters";
-import { canManage, needsReflection, type Role } from "@/lib/learning-rules";
-import { getLearningData, assignRole } from "@/lib/learning.functions";
+import { canManage, deadlinePassed, needsReflection, type Role } from "@/lib/learning-rules";
+import {
+  getLearningData,
+  assignRole,
+  saveAttendance,
+  saveSubchapterProgress,
+  saveLkmResponse,
+  saveReflection,
+} from "@/lib/learning.functions";
 import { exportAttendanceToExcel } from "@/lib/excel-export";
 import {
   INITIAL_STUDENTS,
   buildAttendanceHistory,
   getLocalDateKey,
-  loadAllAttendanceHistory,
-  loadAttendanceRecords,
-  saveAttendanceRecords,
   summarizeAttendance,
   summarizeStudentAttendance,
   type AttendanceRecord,
@@ -134,54 +134,70 @@ function deadlineBadge(iso: string): { label: string; className: string } {
 
 export function LearningDashboard({
   preview = false,
-  viewAs = "guru",
+  viewAs,
 }: {
   preview?: boolean;
   viewAs?: "guru" | "siswa";
 }) {
-  const { user, signOut } = useAuth();
+  const { user, role: authRole, profile: authProfile, signOut } = useAuth();
   const navigate = useNavigate();
   const qc = useQueryClient();
   const fetchData = useServerFn(getLearningData);
   const changeRole = useServerFn(assignRole);
+  const saveAttendanceFn = useServerFn(saveAttendance);
+  const saveSubchapterProgressFn = useServerFn(saveSubchapterProgress);
+  const saveLkmResponseFn = useServerFn(saveLkmResponse);
+  const saveReflectionFn = useServerFn(saveReflection);
 
   const { data, error, isPending } = useQuery({
     queryKey: ["learning", user?.id],
     queryFn: () => fetchData(),
-    enabled: !!user && !preview,
+    enabled: !!user,
   });
 
   const [view, setView] = useState("beranda");
   const [open, setOpen] = useState(false);
   const [materiMode, setMateriMode] = useState<MateriViewMode>({ type: "list" });
-  const [completedSubchapters, setCompletedSubchapters] = useState<SubchapterProgressMap>({});
-  const [lkmResponses, setLkmResponses] = useState<LkmResponseMap>({});
   const [quizSubmissions, setQuizSubmissions] = useState<Record<string, QuizSubmission[]>>({});
   const [reflection, setReflection] = useState(false);
   const [message, setMessage] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const students = INITIAL_STUDENTS;
+  const students = useMemo(() => {
+    if (!data) return INITIAL_STUDENTS;
+    const siswaIds = new Set(data.roles.filter((r) => r.role === "siswa").map((r) => r.user_id));
+    const list = data.profiles
+      .filter((p) => siswaIds.has(p.id))
+      .map((p) => ({ id: p.id, name: p.full_name || "Siswa" }));
+    return list.length > 0 ? list : INITIAL_STUDENTS;
+  }, [data]);
+
+  const attendanceByDate = useMemo(() => {
+    const map: Record<string, AttendanceRecord> = {};
+    for (const row of data?.attendance ?? []) {
+      if (!row.status) continue;
+      (map[row.day] ??= {})[row.user_id] = row.status as AttendanceStatus;
+    }
+    return map;
+  }, [data]);
+
+  const completedSubchapters = useMemo<SubchapterProgressMap>(() => {
+    const map: SubchapterProgressMap = {};
+    for (const row of data?.activity ?? []) if (row.completed) map[row.material_id] = true;
+    return map;
+  }, [data]);
+
+  const lkmResponses = useMemo<LkmResponseMap>(() => {
+    const map: LkmResponseMap = {};
+    for (const row of data?.lkm ?? []) map[row.material_id] = row.response;
+    return map;
+  }, [data]);
+
   const [attendanceDate, setAttendanceDate] = useState(() => getLocalDateKey());
-  const [attendanceByDate, setAttendanceByDate] = useState<Record<string, AttendanceRecord>>({});
   const [localDeadlines, setLocalDeadlines] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    const storedHistory = loadAllAttendanceHistory();
-    setAttendanceByDate((prev) => ({
-      ...storedHistory,
-      ...prev,
-      [attendanceDate]:
-        prev[attendanceDate] ??
-        storedHistory[attendanceDate] ??
-        loadAttendanceRecords(attendanceDate),
-    }));
-  }, [attendanceDate]);
-
-  useEffect(() => {
-    setCompletedSubchapters(loadSubchapterProgress());
-    setLkmResponses(loadLkmResponses());
     setQuizSubmissions(loadQuizSubmissions());
   }, []);
 
@@ -191,26 +207,24 @@ export function LearningDashboard({
     }
   }, [preview]);
 
-  const myId = preview ? undefined : data?.userId;
+  const myId = data?.userId;
   const profile = data?.profiles.find((p) => p.id === myId);
-  const role = (user?.role === "siswa" ? "siswa" : viewAs) as Role;
+  const role = (viewAs ?? authRole ?? "guru") as Role;
   const manage = canManage(role);
   const studentView = role === "siswa";
   const visibleMenus = menus.map((m) =>
     studentView && m.id === "kehadiran" ? { ...m, label: "Kehadiran saya" } : m,
   );
-  const sessionStudent = user?.studentId
-    ? INITIAL_STUDENTS.find((s) => s.id === user.studentId)
-    : INITIAL_STUDENTS.find(
-        (s) => s.name.toLowerCase() === (user?.name ?? "").trim().toLowerCase(),
-      );
+  const displayNameRaw =
+    profile?.full_name ??
+    authProfile?.full_name ??
+    user?.user_metadata?.["full_name"] ??
+    "";
+  const sessionStudent = students.find(
+    (s) => s.name.toLowerCase() === displayNameRaw.trim().toLowerCase(),
+  );
   const myStudent = studentView
-    ? (sessionStudent ??
-      INITIAL_STUDENTS.find(
-        (s) => s.name.toLowerCase() === (profile?.full_name ?? "").trim().toLowerCase(),
-      ) ??
-      (preview ? INITIAL_STUDENTS[0] : null) ??
-      null)
+    ? (sessionStudent ?? (preview ? (INITIAL_STUDENTS[0] ?? null) : null))
     : null;
   const activity = data?.activity.filter((a) => a.user_id === myId) ?? [];
 
@@ -230,8 +244,11 @@ export function LearningDashboard({
   const totalEssayQuestions = CHAPTER_QUIZZES.reduce((sum, q) => sum + q.questions.length, 0);
 
   const deadlineReminders = CHAPTER_QUIZZES.flatMap((quiz) => {
-    const deadline = localDeadlines[quiz.id];
-    return deadline ? [{ quiz, deadline }] : [];
+    const deadline = preview
+      ? (localDeadlines[quiz.id] ?? null)
+      : (data?.schedule.find((s) => s.id === quiz.id)?.deadline ?? null);
+    if (!deadline || deadlinePassed(deadline, Date.now())) return [];
+    return [{ quiz, deadline }];
   }).sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime());
 
   const go = (id: string) => {
@@ -271,28 +288,31 @@ export function LearningDashboard({
   }
 
   function handleCompleteSubchapter(subchapterId: string) {
-    const next = { ...completedSubchapters, [subchapterId]: true };
-    setCompletedSubchapters(next);
-    saveSubchapterProgress(next);
-    setNotice("Subbab ditandai selesai dipelajari.");
+    void action(
+      () => saveSubchapterProgressFn({ data: { materialId: subchapterId, completed: true } }),
+      "Subbab ditandai selesai dipelajari.",
+    );
   }
 
   function handleSaveLkmResponse(lkmId: string, value: string) {
-    const next = { ...lkmResponses, [lkmId]: value };
-    setLkmResponses(next);
-    saveLkmResponses(next);
+    void action(
+      () => saveLkmResponseFn({ data: { materialId: lkmId, response: value } }),
+      "Jawaban LKM disimpan.",
+    );
   }
 
   const refresh = () => qc.invalidateQueries({ queryKey: ["learning"] });
 
-  function updateAttendanceForDate(nextRecords: AttendanceRecord, toast?: string) {
-    setAttendanceByDate((prev) => ({ ...prev, [attendanceDate]: nextRecords }));
-    saveAttendanceRecords(attendanceDate, nextRecords);
-    if (toast) setNotice(toast);
+  async function updateAttendanceForDate(nextRecords: AttendanceRecord, toast?: string) {
+    const records = Object.entries(nextRecords).map(([userId, status]) => ({ userId, status }));
+    await action(
+      () => saveAttendanceFn({ data: { day: attendanceDate, records } }),
+      toast ?? "Kehadiran disimpan.",
+    );
   }
 
   function handleSetStudentStatus(studentId: string, status: AttendanceStatus) {
-    updateAttendanceForDate({ ...currentAttendance, [studentId]: status });
+    void updateAttendanceForDate({ ...currentAttendance, [studentId]: status });
   }
 
   function handleMarkAllPresent() {
@@ -300,11 +320,11 @@ export function LearningDashboard({
     for (const student of students) {
       allPresent[student.id] = "Hadir";
     }
-    updateAttendanceForDate(allPresent, "Seluruh murid ditandai Hadir.");
+    void updateAttendanceForDate(allPresent, "Seluruh murid ditandai Hadir.");
   }
 
   function handleResetAttendance() {
-    updateAttendanceForDate({}, "Data kehadiran untuk tanggal ini telah direset.");
+    void updateAttendanceForDate({}, "Data kehadiran untuk tanggal ini telah direset.");
   }
 
   function handleExportAttendanceExcel() {
@@ -356,7 +376,7 @@ export function LearningDashboard({
   async function logout() {
     await qc.cancelQueries();
     qc.clear();
-    signOut();
+    await signOut();
     await navigate({ to: "/login", replace: true });
   }
 
@@ -364,19 +384,14 @@ export function LearningDashboard({
     const reflectionMessage = message.trim();
     if (!reflectionMessage) return;
     setBusy(true);
+    setNotice("");
     try {
-      // Simpan refleksi secara lokal; autentikasi pada aplikasi ini juga berjalan lokal.
-      const key = "kalkulusku:reflections";
-      const raw = window.localStorage.getItem(key);
-      const list: unknown[] = raw ? (JSON.parse(raw) as unknown[]) : [];
-      list.push({
-        name: user?.name ?? "Siswa",
-        message: reflectionMessage,
-        at: new Date().toISOString(),
-      });
-      window.localStorage.setItem(key, JSON.stringify(list));
-    } catch {
-      // Abaikan kegagalan penyimpanan refleksi agar siswa tetap bisa keluar.
+      await saveReflectionFn({ data: { message: reflectionMessage } });
+      await refresh();
+    } catch (e) {
+      setNotice(e instanceof Error ? e.message : "Gagal menyimpan refleksi.");
+      setBusy(false);
+      return;
     } finally {
       setBusy(false);
     }
@@ -386,9 +401,7 @@ export function LearningDashboard({
   }
 
   const displayName =
-    user?.name ||
-    profile?.full_name ||
-    (studentView ? (myStudent?.name ?? "Siswa") : "Guru Matematika");
+    displayNameRaw || (studentView ? (myStudent?.name ?? "Siswa") : "Guru Matematika");
 
   return (
     <div className="relative min-h-screen bg-background bg-galaxy">
@@ -416,7 +429,10 @@ export function LearningDashboard({
             Kelas matematika
           </p>
           <p className="mt-1 text-sm font-semibold">
-            {user?.className || profile?.class_name || "Limit & Turunan"}
+            {profile?.class_name ||
+              authProfile?.class_name ||
+              user?.user_metadata?.["class_name"] ||
+              "Limit & Turunan"}
           </p>
         </div>
 
@@ -468,7 +484,7 @@ export function LearningDashboard({
             </div>
           </div>
 
-          {user?.role !== "siswa" && (
+          {authRole !== "siswa" && (
             <Button asChild variant="outline" className="w-full justify-start">
               <Link to={studentView ? "/" : "/siswa"}>
                 {studentView ? <Users /> : <GraduationCap />}
@@ -550,7 +566,7 @@ export function LearningDashboard({
               <Sparkles className="size-3 text-cyan-300" />
               f′(x) = lim h→0
             </span>
-            {user?.role !== "siswa" && (
+            {authRole !== "siswa" && (
               <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
                 <Link to={studentView ? "/" : "/siswa"}>
                   {studentView ? <Users /> : <GraduationCap />}
@@ -603,9 +619,7 @@ export function LearningDashboard({
                       </p>
                       <h1 className="text-3xl font-bold">
                         Halo,{" "}
-                        {user?.name?.split(" ")[0] ||
-                          profile?.full_name?.split(" ")[0] ||
-                          (studentView ? (myStudent?.name.split(" ")[0] ?? "Siswa") : "Guru")}{" "}
+                        {displayName.split(" ")[0] || (studentView ? "Siswa" : "Guru")}{" "}
                         <span className="text-primary">!</span>
                       </h1>
                       <p className="mt-2 text-sm text-muted-foreground">
@@ -1016,6 +1030,7 @@ export function LearningDashboard({
                 <>
                   <QuizPanel
                     manage={manage}
+                    currentStudentName={displayNameRaw}
                     deadlines={Object.fromEntries(
                       CHAPTER_QUIZZES.map((q) => [
                         q.id,

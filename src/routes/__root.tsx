@@ -8,11 +8,10 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import katexCss from "katex/dist/katex.min.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from '@/components/auth-provider';
 
 function NotFoundComponent() {
@@ -40,9 +39,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -82,12 +78,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "MY LITUT" },
       { name: "description", content: "Pembelajaran limit dan turunan interaktif." },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "MY LITUT" },
       { property: "og:description", content: "Pembelajaran limit dan turunan interaktif." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

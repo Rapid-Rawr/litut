@@ -5,14 +5,14 @@ import { ArrowRight, BookOpen, Eye, EyeOff, GraduationCap, LogIn } from "lucide-
 import { Button } from "@/components/ui/button";
 import { CosmicBackdrop } from "@/components/cosmic-decor";
 import { useAuth } from "@/components/auth-provider";
-import { findAccount, homePathFor, loadSession } from "@/lib/accounts";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/login")({
   ssr: false,
-  beforeLoad: () => {
-    const session = loadSession();
+  beforeLoad: async () => {
+    const { data: { session } } = await supabase.auth.getSession();
     if (session) {
-      throw redirect({ to: homePathFor(session), replace: true });
+      throw redirect({ to: "/", replace: true });
     }
   },
   head: () => ({
@@ -42,18 +42,17 @@ function LoginPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  function submit(event: React.FormEvent) {
+  async function submit(event: React.FormEvent) {
     event.preventDefault();
     setError("");
     setBusy(true);
-    const result = signIn(email, password);
+    const result = await signIn(email, password);
     if (!result.ok) {
       setError(result.error ?? "Tidak dapat masuk.");
       setBusy(false);
       return;
     }
-    const account = findAccount(email, password);
-    void navigate({ to: account ? homePathFor(account) : "/", replace: true });
+    void navigate({ to: "/", replace: true });
   }
 
   return (

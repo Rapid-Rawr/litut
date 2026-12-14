@@ -1,11 +1,18 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { LearningDashboard } from "@/components/learning-dashboard";
-import { loadSession } from "@/lib/accounts";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/beranda")({
-  beforeLoad: () => {
-    const session = loadSession();
-    if (session?.role === "siswa") throw redirect({ to: "/siswa", replace: true });
+  beforeLoad: async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) throw redirect({ to: "/login", replace: true });
+
+    const { data: role } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", session.user.id)
+      .maybeSingle();
+    if (role?.role === "siswa") throw redirect({ to: "/siswa", replace: true });
   },
   head: () => ({
     meta: [
@@ -20,5 +27,5 @@ export const Route = createFileRoute("/_authenticated/beranda")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <LearningDashboard preview />,
+  component: () => <LearningDashboard />,
 });
